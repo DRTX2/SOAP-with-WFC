@@ -1,0 +1,777 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="AdminService-Project" name="AdminService Hospital System" resourceRoot="" soapui-version="5.9.1" activeEnvironment="Default" abortOnError="false" runType="SEQUENTIAL" xmlns:con="http://eviware.com/soapui/config">
+    
+    <con:settings/>
+    
+    <con:interface xsi:type="con:WsdlInterface" id="AdminService-Interface" name="AdminServiceSoap" type="wsdl" wsaVersion="NONE" bindingName="{http://tempuri.org/}WSHttpBinding_IAdminService" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        
+        <con:settings/>
+        <con:definitionCache type="TEXT" rootPart="http://localhost:8080/AdminService?wsdl"/>
+        
+        <con:endpoints>
+            <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+        </con:endpoints>
+        
+        <!-- ================================= -->
+        <!-- OPERACIONES: CIUDADES -->
+        <!-- ================================= -->
+        
+        <con:operation id="ObtenerCiudades-op" isOneWay="false" action="http://tempuri.org/IAdminService/ObtenerCiudades" name="ObtenerCiudades" bindingOperationName="ObtenerCiudades" type="Request-Response" outputName="ObtenerCiudadesResponse" inputName="ObtenerCiudades" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+            <con:settings/>
+            <con:call id="ObtenerCiudades-call" name="Request 1">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:ObtenerCiudades/>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+                <con:assertion type="Valid HTTP Status Codes" id="status-200" name="HTTP Status 200">
+                    <con:configuration>
+                        <codes>200</codes>
+                    </con:configuration>
+                </con:assertion>
+                <con:assertion type="XPath Match" id="success-true" name="Response Success">
+                    <con:configuration>
+                        <path>//Success</path>
+                        <content>true</content>
+                        <allowWildcards>false</allowWildcards>
+                        <ignoreNamspaceDifferences>false</ignoreNamspaceDifferences>
+                    </con:configuration>
+                </con:assertion>
+                <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/ObtenerCiudades"/>
+            </con:call>
+        </con:operation>
+        
+        <con:operation id="CrearCiudad-op" isOneWay="false" action="http://tempuri.org/IAdminService/CrearCiudad" name="CrearCiudad" bindingOperationName="CrearCiudad" type="Request-Response" outputName="CrearCiudadResponse" inputName="CrearCiudad" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+            <con:settings/>
+            <con:call id="CrearCiudad-call" name="Request 1">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:CrearCiudad>
+         <tem:ciudad>
+            <wcf:Id>0</wcf:Id>
+            <wcf:Nombre>Esmeraldas</wcf:Nombre>
+         </tem:ciudad>
+      </tem:CrearCiudad>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+                <con:assertion type="Valid HTTP Status Codes" id="status-200">
+                    <con:configuration>
+                        <codes>200</codes>
+                    </con:configuration>
+                </con:assertion>
+                <con:assertion type="XPath Match" id="success-true">
+                    <con:configuration>
+                        <path>//Success</path>
+                        <content>true</content>
+                        <allowWildcards>false</allowWildcards>
+                        <ignoreNamspaceDifferences>false</ignoreNamspaceDifferences>
+                    </con:configuration>
+                </con:assertion>
+                <con:assertion type="XPath Match" id="data-notnull">
+                    <con:configuration>
+                        <path>//Data</path>
+                        <content>?*</content>
+                        <allowWildcards>true</allowWildcards>
+                        <ignoreNamspaceDifferences>false</ignoreNamspaceDifferences>
+                    </con:configuration>
+                </con:assertion>
+            </con:call>
+        </con:operation>
+        
+        <con:operation id="ActualizarCiudad-op" isOneWay="false" action="http://tempuri.org/IAdminService/ActualizarCiudad" name="ActualizarCiudad" bindingOperationName="ActualizarCiudad" type="Request-Response">
+            <con:settings/>
+            <con:call id="ActualizarCiudad-call" name="Request 1">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:ActualizarCiudad>
+         <tem:ciudad>
+            <wcf:Id>1</wcf:Id>
+            <wcf:Nombre>Quito - Actualizado</wcf:Nombre>
+         </tem:ciudad>
+      </tem:ActualizarCiudad>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            </con:call>
+        </con:operation>
+        
+        <con:operation id="EliminarCiudad-op" isOneWay="false" action="http://tempuri.org/IAdminService/EliminarCiudad" name="EliminarCiudad" bindingOperationName="EliminarCiudad" type="Request-Response">
+            <con:settings/>
+            <con:call id="EliminarCiudad-call" name="Request 1">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:EliminarCiudad>
+         <tem:id>99</tem:id>
+      </tem:EliminarCiudad>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            </con:call>
+        </con:operation>
+        
+        <!-- ================================= -->
+        <!-- OPERACIONES: CENTROS MEDICOS -->
+        <!-- ================================= -->
+        
+        <con:operation id="ObtenerCentrosMedicos-op" isOneWay="false" action="http://tempuri.org/IAdminService/ObtenerCentrosMedicos" name="ObtenerCentrosMedicos" bindingOperationName="ObtenerCentrosMedicos" type="Request-Response">
+            <con:settings/>
+            <con:call id="ObtenerCentrosMedicos-call" name="Request 1">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:ObtenerCentrosMedicos/>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+                <con:assertion type="Valid HTTP Status Codes" id="status-200">
+                    <con:configuration>
+                        <codes>200</codes>
+                    </con:configuration>
+                </con:assertion>
+                <con:assertion type="XPath Match" id="success-true">
+                    <con:configuration>
+                        <path>//Success</path>
+                        <content>true</content>
+                    </con:configuration>
+                </con:assertion>
+            </con:call>
+        </con:operation>
+        
+        <con:operation id="CrearCentroMedico-op" isOneWay="false" action="http://tempuri.org/IAdminService/CrearCentroMedico" name="CrearCentroMedico" bindingOperationName="CrearCentroMedico" type="Request-Response">
+            <con:settings/>
+            <con:call id="CrearCentroMedico-call" name="Request 1">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:CrearCentroMedico>
+         <tem:centroMedico>
+            <wcf:Id>0</wcf:Id>
+            <wcf:Nombre>Hospital de Especialidades</wcf:Nombre>
+            <wcf:Direccion>Av. Principal 123</wcf:Direccion>
+            <wcf:CiudadId>1</wcf:CiudadId>
+            <wcf:Telefono>02-2345678</wcf:Telefono>
+            <wcf:Email>contacto@hospitalespecialidades.com</wcf:Email>
+         </tem:centroMedico>
+      </tem:CrearCentroMedico>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+                <con:assertion type="Valid HTTP Status Codes" id="status-200">
+                    <con:configuration>
+                        <codes>200</codes>
+                    </con:configuration>
+                </con:assertion>
+                <con:assertion type="XPath Match" id="success-true">
+                    <con:configuration>
+                        <path>//Success</path>
+                        <content>true</content>
+                    </con:configuration>
+                </con:assertion>
+                <con:assertion type="Contains" id="message-created">
+                    <con:configuration>
+                        <token>creado exitosamente</token>
+                        <ignoreCase>true</ignoreCase>
+                        <useRegEx>false</useRegEx>
+                    </con:configuration>
+                </con:assertion>
+            </con:call>
+        </con:operation>
+        
+        <con:operation id="ActualizarCentroMedico-op" isOneWay="false" action="http://tempuri.org/IAdminService/ActualizarCentroMedico" name="ActualizarCentroMedico">
+            <con:settings/>
+            <con:call id="ActualizarCentroMedico-call" name="Request 1">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:ActualizarCentroMedico>
+         <tem:centroMedico>
+            <wcf:Id>1</wcf:Id>
+            <wcf:Nombre>Hospital Metropolitano - Actualizado</wcf:Nombre>
+            <wcf:Direccion>Av. Mariana de Jesús Oe7-47</wcf:Direccion>
+            <wcf:CiudadId>1</wcf:CiudadId>
+            <wcf:Telefono>02-399-8000</wcf:Telefono>
+            <wcf:Email>info@hospitalmetropolitano.org</wcf:Email>
+         </tem:centroMedico>
+      </tem:ActualizarCentroMedico>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            </con:call>
+        </con:operation>
+        
+        <con:operation id="EliminarCentroMedico-op" isOneWay="false" action="http://tempuri.org/IAdminService/EliminarCentroMedico" name="EliminarCentroMedico">
+            <con:settings/>
+            <con:call id="EliminarCentroMedico-call" name="Request 1">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:EliminarCentroMedico>
+         <tem:id>99</tem:id>
+      </tem:EliminarCentroMedico>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            </con:call>
+        </con:operation>
+        
+        <!-- ================================= -->
+        <!-- OPERACIONES: ESPECIALIDADES -->
+        <!-- ================================= -->
+        
+        <con:operation id="ObtenerEspecialidades-op" isOneWay="false" action="http://tempuri.org/IAdminService/ObtenerEspecialidades" name="ObtenerEspecialidades">
+            <con:settings/>
+            <con:call id="ObtenerEspecialidades-call" name="Request 1">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:ObtenerEspecialidades/>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            </con:call>
+        </con:operation>
+        
+        <con:operation id="CrearEspecialidad-op" isOneWay="false" action="http://tempuri.org/IAdminService/CrearEspecialidad" name="CrearEspecialidad">
+            <con:settings/>
+            <con:call id="CrearEspecialidad-call" name="Request 1">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:CrearEspecialidad>
+         <tem:especialidad>
+            <wcf:Id>0</wcf:Id>
+            <wcf:Nombre>Endocrinología</wcf:Nombre>
+            <wcf:Descripcion>Especialidad médica que estudia las glándulas endocrinas y las hormonas</wcf:Descripcion>
+         </tem:especialidad>
+      </tem:CrearEspecialidad>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            </con:call>
+        </con:operation>
+        
+        <!-- ================================= -->
+        <!-- OPERACIONES: MEDICOS -->
+        <!-- ================================= -->
+        
+        <con:operation id="ObtenerMedicos-op" isOneWay="false" action="http://tempuri.org/IAdminService/ObtenerMedicos" name="ObtenerMedicos">
+            <con:settings/>
+            <con:call id="ObtenerMedicos-call" name="Request 1">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:ObtenerMedicos/>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            </con:call>
+        </con:operation>
+        
+        <con:operation id="CrearMedico-op" isOneWay="false" action="http://tempuri.org/IAdminService/CrearMedico" name="CrearMedico">
+            <con:settings/>
+            <con:call id="CrearMedico-call" name="Request 1">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:CrearMedico>
+         <tem:medico>
+            <wcf:Id>0</wcf:Id>
+            <wcf:Nombre>Juan</wcf:Nombre>
+            <wcf:Apellido>Pérez</wcf:Apellido>
+            <wcf:Correo>juan.perez@hospital.com</wcf:Correo>
+            <wcf:Telefono>0987654321</wcf:Telefono>
+            <wcf:Cedula>1234567890</wcf:Cedula>
+            <wcf:IdEspecialidad>1</wcf:IdEspecialidad>
+            <wcf:IdCentroMedico>1</wcf:IdCentroMedico>
+            <wcf:Rol>especialista</wcf:Rol>
+            <wcf:Activo>true</wcf:Activo>
+         </tem:medico>
+      </tem:CrearMedico>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+                <con:assertion type="Valid HTTP Status Codes" id="status-200">
+                    <con:configuration>
+                        <codes>200</codes>
+                    </con:configuration>
+                </con:assertion>
+            </con:call>
+        </con:operation>
+        
+        <con:operation id="ActualizarMedico-op" isOneWay="false" action="http://tempuri.org/IAdminService/ActualizarMedico" name="ActualizarMedico">
+            <con:settings/>
+            <con:call id="ActualizarMedico-call" name="Request 1">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:ActualizarMedico>
+         <tem:medico>
+            <wcf:Id>1</wcf:Id>
+            <wcf:Nombre>Carlos</wcf:Nombre>
+            <wcf:Apellido>Pérez González</wcf:Apellido>
+            <wcf:Correo>carlos.perez@hospitalmetropolitano.org</wcf:Correo>
+            <wcf:Telefono>0998765432</wcf:Telefono>
+            <wcf:Cedula>1712345678</wcf:Cedula>
+            <wcf:IdEspecialidad>1</wcf:IdEspecialidad>
+            <wcf:IdCentroMedico>1</wcf:IdCentroMedico>
+            <wcf:Rol>jefe_servicio</wcf:Rol>
+            <wcf:Activo>true</wcf:Activo>
+         </tem:medico>
+      </tem:ActualizarMedico>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            </con:call>
+        </con:operation>
+        
+        <con:operation id="EliminarMedico-op" isOneWay="false" action="http://tempuri.org/IAdminService/EliminarMedico" name="EliminarMedico">
+            <con:settings/>
+            <con:call id="EliminarMedico-call" name="Request 1">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:EliminarMedico>
+         <tem:id>99</tem:id>
+      </tem:EliminarMedico>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            </con:call>
+        </con:operation>
+        
+        <!-- ================================= -->
+        <!-- OPERACIONES: EMPLEADOS -->
+        <!-- ================================= -->
+        
+        <con:operation id="ObtenerEmpleados-op" isOneWay="false" action="http://tempuri.org/IAdminService/ObtenerEmpleados" name="ObtenerEmpleados">
+            <con:settings/>
+            <con:call id="ObtenerEmpleados-call" name="Request 1">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:ObtenerEmpleados/>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            </con:call>
+        </con:operation>
+        
+        <con:operation id="CrearEmpleado-op" isOneWay="false" action="http://tempuri.org/IAdminService/CrearEmpleado" name="CrearEmpleado">
+            <con:settings/>
+            <con:call id="CrearEmpleado-call" name="Request 1">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:CrearEmpleado>
+         <tem:empleado>
+            <wcf:Id>0</wcf:Id>
+            <wcf:Nombre>María</wcf:Nombre>
+            <wcf:Apellido>Rodríguez</wcf:Apellido>
+            <wcf:Correo>maria.rodriguez@hospital.com</wcf:Correo>
+            <wcf:Telefono>0987654321</wcf:Telefono>
+            <wcf:Cedula>0987654321</wcf:Cedula>
+            <wcf:Cargo>Enfermera Jefe</wcf:Cargo>
+            <wcf:IdCentroMedico>1</wcf:IdCentroMedico>
+            <wcf:Rol>enfermero</wcf:Rol>
+            <wcf:Activo>true</wcf:Activo>
+         </tem:empleado>
+      </tem:CrearEmpleado>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            </con:call>
+        </con:operation>
+        
+        <con:operation id="ActualizarEmpleado-op" isOneWay="false" action="http://tempuri.org/IAdminService/ActualizarEmpleado" name="ActualizarEmpleado">
+            <con:settings/>
+            <con:call id="ActualizarEmpleado-call" name="Request 1">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:ActualizarEmpleado>
+         <tem:empleado>
+            <wcf:Id>1</wcf:Id>
+            <wcf:Nombre>Diana</wcf:Nombre>
+            <wcf:Apellido>Flores Reyes</wcf:Apellido>
+            <wcf:Correo>diana.flores@hospitalmetropolitano.org</wcf:Correo>
+            <wcf:Telefono>0998765431</wcf:Telefono>
+            <wcf:Cedula>1734567890</wcf:Cedula>
+            <wcf:Cargo>Jefa de Enfermería - Actualizado</wcf:Cargo>
+            <wcf:IdCentroMedico>1</wcf:IdCentroMedico>
+            <wcf:Rol>enfermero</wcf:Rol>
+            <wcf:Activo>true</wcf:Activo>
+         </tem:empleado>
+      </tem:ActualizarEmpleado>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            </con:call>
+        </con:operation>
+        
+        <con:operation id="EliminarEmpleado-op" isOneWay="false" action="http://tempuri.org/IAdminService/EliminarEmpleado" name="EliminarEmpleado">
+            <con:settings/>
+            <con:call id="EliminarEmpleado-call" name="Request 1">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:EliminarEmpleado>
+         <tem:id>99</tem:id>
+      </tem:EliminarEmpleado>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            </con:call>
+        </con:operation>
+        
+    </con:interface>
+    
+    <!-- ================================= -->
+    <!-- TEST SUITES -->
+    <!-- ================================= -->
+    
+    <con:testSuite id="AdminService-TestSuite" name="AdminService Test Suite">
+        <con:settings/>
+        <con:runType>SEQUENTIAL</con:runType>
+        
+        <!-- Test Case 1: Flujo Completo CRUD Ciudades -->
+        <con:testCase id="CRUD-Ciudades-TestCase" name="CRUD Ciudades - Flujo Completo" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" searchProperties="false">
+            <con:settings/>
+            <con:testStep type="request" id="step1-listar-ciudades" name="1. Listar Ciudades Iniciales">
+                <con:settings/>
+                <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <con:interface>AdminServiceSoap</con:interface>
+                    <con:operation>ObtenerCiudades</con:operation>
+                    <con:request name="1. Listar Ciudades Iniciales" id="request1">
+                        <con:settings/>
+                        <con:encoding>UTF-8</con:encoding>
+                        <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                        <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:ObtenerCiudades/>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+                        <con:assertion type="Valid HTTP Status Codes" id="be157135-e6c6-413d-b973-6ece5ff75c37">
+                            <con:configuration>
+                                <codes>200</codes>
+                            </con:configuration>
+                        </con:assertion>
+                        <con:assertion type="XPath Match" id="49e0a6e4-6eb9-42c4-b3c8-28b56d41b532">
+                            <con:configuration>
+                                <path>//Success</path>
+                                <content>true</content>
+                            </con:configuration>
+                        </con:assertion>
+                    <con:credentials><con:authType>No Authorization</con:authType></con:credentials></con:request>
+                </con:config>
+            </con:testStep>
+            
+            <con:testStep type="request" id="step2-crear-ciudad" name="2. Crear Nueva Ciudad">
+                <con:settings/>
+                <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <con:interface>AdminServiceSoap</con:interface>
+                    <con:operation>CrearCiudad</con:operation>
+                    <con:request name="2. Crear Nueva Ciudad" id="request2">
+                        <con:settings/>
+                        <con:encoding>UTF-8</con:encoding>
+                        <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                        <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:CrearCiudad>
+         <tem:ciudad>
+            <wcf:Id>0</wcf:Id>
+            <wcf:Nombre>Ciudad Test ${#TestCase#timestamp}</wcf:Nombre>
+         </tem:ciudad>
+      </tem:CrearCiudad>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+                        <con:assertion type="XPath Match" id="07195c6f-1ce2-466e-8c76-98a3ca46905b">
+                            <con:configuration>
+                                <path>//Success</path>
+                                <content>true</content>
+                            </con:configuration>
+                        </con:assertion>
+                        <con:assertion type="Contains">
+                            <con:configuration>
+                                <token>creada exitosamente</token>
+                                <ignoreCase>true</ignoreCase>
+                            </con:configuration>
+                        </con:assertion>
+                    <con:credentials><con:authType>No Authorization</con:authType></con:credentials></con:request>
+                </con:config>
+            </con:testStep>
+            
+            <con:testStep type="groovy" id="step3-extract-id" name="3. Extraer ID de Ciudad Creada">
+                <con:settings/>
+                <con:config>
+                    <script>// Extraer el ID de la respuesta anterior
+def response = context.expand('${2. Crear Nueva Ciudad#Response}')
+def slurper = new XmlSlurper().parseText(response)
+def ciudadId = slurper.'**'.find { it.name() == 'Data' }.text()
+
+// Guardar en una propiedad del TestCase
+testRunner.testCase.setPropertyValue("ciudadId", ciudadId)
+log.info("ID de ciudad creada: " + ciudadId)</script>
+                </con:config>
+            </con:testStep>
+            
+            <con:testStep type="delay" id="step4-delay" name="4. Esperar 1 segundo">
+                <con:settings/>
+                <con:config>
+                    <delay>1000</delay>
+                </con:config>
+            </con:testStep>
+            
+            <con:testStep type="request" id="step5-verificar-ciudad" name="5. Verificar Ciudad Existe">
+                <con:settings/>
+                <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <con:interface>AdminServiceSoap</con:interface>
+                    <con:operation>ObtenerCiudades</con:operation>
+                    <con:request name="5. Verificar Ciudad Existe" id="e975dc2e-06f5-428a-ac21-ee61edab1206">
+                        <con:settings/>
+                        <con:encoding>UTF-8</con:encoding>
+                        <con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                        <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:ObtenerCiudades/>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+                        <con:assertion type="Contains">
+                            <con:configuration>
+                                <token>Ciudad Test</token>
+                            </con:configuration>
+                        </con:assertion>
+                    <con:credentials><con:authType>No Authorization</con:authType></con:credentials></con:request>
+                </con:config>
+            </con:testStep>
+        <con:properties/></con:testCase>
+        
+        <!-- Test Case 2: Validación de Datos Inválidos -->
+        <con:testCase id="Validation-TestCase" name="Validación de Datos Inválidos" failOnError="false" keepSession="false" failTestCaseOnErrors="true" maxResults="0">
+            <con:settings/>
+            
+            <con:testStep type="request" id="invalid-email" name="1. Centro Médico con Email Inválido">
+                <con:settings/>
+                <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <con:interface>AdminServiceSoap</con:interface>
+                    <con:operation>CrearCentroMedico</con:operation>
+                    <con:request name="1. Centro Médico con Email Inválido" id="24e83cfb-5fe8-4cc1-b49b-07808a77da89">
+                        <con:settings/>
+                        <con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                        <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:CrearCentroMedico>
+         <tem:centroMedico>
+            <wcf:Nombre>Hospital Test</wcf:Nombre>
+            <wcf:Direccion>Test 123</wcf:Direccion>
+            <wcf:CiudadId>1</wcf:CiudadId>
+            <wcf:Email>email-invalido</wcf:Email>
+         </tem:centroMedico>
+      </tem:CrearCentroMedico>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+                        <con:assertion type="XPath Match" id="ebd72537-c2da-4747-8571-c0e2c0cba411">
+                            <con:configuration>
+                                <path>//Success</path>
+                                <content>false</content>
+                            </con:configuration>
+                        </con:assertion>
+                        <con:assertion type="Contains">
+                            <con:configuration>
+                                <token>INVALID_EMAIL</token>
+                            </con:configuration>
+                        </con:assertion>
+                    <con:credentials><con:authType>No Authorization</con:authType></con:credentials></con:request>
+                </con:config>
+            </con:testStep>
+            
+            <con:testStep type="request" id="invalid-cedula" name="2. Médico con Cédula Inválida">
+                <con:settings/>
+                <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <con:interface>AdminServiceSoap</con:interface>
+                    <con:operation>CrearMedico</con:operation>
+                    <con:request name="2. Médico con Cédula Inválida" id="4826807e-e97d-4cb7-b534-e327e3499e01">
+                        <con:settings/>
+                        <con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                        <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:CrearMedico>
+         <tem:medico>
+            <wcf:Nombre>Test</wcf:Nombre>
+            <wcf:Apellido>Medico</wcf:Apellido>
+            <wcf:Correo>test@test.com</wcf:Correo>
+            <wcf:Cedula>123</wcf:Cedula>
+            <wcf:IdEspecialidad>1</wcf:IdEspecialidad>
+            <wcf:IdCentroMedico>1</wcf:IdCentroMedico>
+            <wcf:Rol>medico_general</wcf:Rol>
+            <wcf:Activo>true</wcf:Activo>
+         </tem:medico>
+      </tem:CrearMedico>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+                        <con:assertion type="XPath Match" id="3e2d5c77-1b80-4dba-9f96-5d8164e899af">
+                            <con:configuration>
+                                <path>//Success</path>
+                                <content>false</content>
+                            </con:configuration>
+                        </con:assertion>
+                        <con:assertion type="Contains">
+                            <con:configuration>
+                                <token>INVALID_CEDULA</token>
+                            </con:configuration>
+                        </con:assertion>
+                    <con:credentials><con:authType>No Authorization</con:authType></con:credentials></con:request>
+                </con:config>
+            </con:testStep>
+            
+            <con:testStep type="request" id="missing-required" name="3. Campo Requerido Faltante">
+                <con:settings/>
+                <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <con:interface>AdminServiceSoap</con:interface>
+                    <con:operation>CrearCiudad</con:operation>
+                    <con:request name="3. Campo Requerido Faltante" id="646dcef8-953e-48f5-be91-068d56fedcaa">
+                        <con:settings/>
+                        <con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                        <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:CrearCiudad>
+         <tem:ciudad>
+            <wcf:Id>0</wcf:Id>
+            <wcf:Nombre></wcf:Nombre>
+         </tem:ciudad>
+      </tem:CrearCiudad>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+                        <con:assertion type="XPath Match" id="14813902-9df1-4fe0-b13c-674590133fb1">
+                            <con:configuration>
+                                <path>//Success</path>
+                                <content>false</content>
+                            </con:configuration>
+                        </con:assertion>
+                        <con:assertion type="Contains">
+                            <con:configuration>
+                                <token>INVALID_DATA</token>
+                            </con:configuration>
+                        </con:assertion>
+                    <con:credentials><con:authType>No Authorization</con:authType></con:credentials></con:request>
+                </con:config>
+            </con:testStep>
+        <con:properties/></con:testCase>
+        
+        <!-- Test Case 3: Flujo Completo Centro Médico -->
+        <con:testCase id="CRUD-CentroMedico-TestCase" name="CRUD Centro Médico - Flujo Completo" keepSession="false" failOnError="true" failTestCaseOnErrors="true" maxResults="0">
+            <con:settings/>
+            
+            <con:testStep type="request" name="1. Crear Centro Médico" id="e316602c-fd51-4aec-8ee9-5f43c156e4de">
+                <con:settings/>
+                <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <con:interface>AdminServiceSoap</con:interface>
+                    <con:operation>CrearCentroMedico</con:operation>
+                    <con:request id="493e4d6d-7c74-4aad-98ef-fe8f78bfeb76" name="1. Crear Centro Médico">
+                        <con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                        <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:CrearCentroMedico>
+         <tem:centroMedico>
+            <wcf:Nombre>Centro Médico Test ${=System.currentTimeMillis()}</wcf:Nombre>
+            <wcf:Direccion>Av. Test 123</wcf:Direccion>
+            <wcf:CiudadId>1</wcf:CiudadId>
+            <wcf:Telefono>02-1234567</wcf:Telefono>
+            <wcf:Email>test@centromedico.com</wcf:Email>
+         </tem:centroMedico>
+      </tem:CrearCentroMedico>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+                        <con:assertion type="Valid HTTP Status Codes" id="ee4a19fe-dfe5-4c4b-8773-1c178aae1c66">
+                            <con:configuration><codes>200</codes></con:configuration>
+                        </con:assertion>
+                        <con:assertion type="XPath Match" id="a5f149ae-81ff-4a6e-8152-2193569bd6ac">
+                            <con:configuration>
+                                <path>//Success</path>
+                                <content>true</content>
+                            </con:configuration>
+                        </con:assertion>
+                    <con:credentials><con:authType>No Authorization</con:authType></con:credentials></con:request>
+                </con:config>
+            </con:testStep>
+            
+            <con:testStep type="request" name="2. Listar Centros Médicos" id="4c5bc8fe-93db-48ef-a0a7-72e1287f8145">
+                <con:settings/>
+                <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <con:interface>AdminServiceSoap</con:interface>
+                    <con:operation>ObtenerCentrosMedicos</con:operation>
+                    <con:request id="377bee77-be10-4e86-8c0b-04b1a2e1ee7c" name="2. Listar Centros Médicos">
+                        <con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/AdminService</con:endpoint>
+                        <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:ObtenerCentrosMedicos/>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+                        <con:assertion type="Contains">
+                            <con:configuration>
+                                <token>Centro Médico Test</token>
+                            </con:configuration>
+                        </con:assertion>
+                    <con:credentials><con:authType>No Authorization</con:authType></con:credentials></con:request>
+                </con:config>
+            </con:testStep>
+        <con:properties/></con:testCase>
+        
+        <con:properties/>
+    </con:testSuite>
+    
+    <con:properties/>
+    <con:wssContainer/>
+    <con:oAuth2ProfileContainer/>
+    <con:oAuth1ProfileContainer/>
+    <con:sensitiveInformation/>
+</con:soapui-project>

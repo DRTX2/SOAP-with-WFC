@@ -1,0 +1,145 @@
+version: '3.8'
+
+services:
+  # MariaDB MASTER - Quito
+  quito-db:
+    image: mariadb:10.6
+    container_name: quito-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: hospital_db
+      MYSQL_USER: hospital_user
+      MYSQL_PASSWORD: hospital_pass
+      MYSQL_REPLICATION_USER: repl_user
+      MYSQL_REPLICATION_PASSWORD: repl_pass
+    ports:
+      - "3309:3306"
+    volumes:
+      - quito_data:/var/lib/mysql
+      - ./config/quito-master.cnf:/etc/mysql/conf.d/master.cnf
+    command: >
+      --server-id=1
+      --log-bin=mysql-bin
+      --binlog-format=ROW
+      --binlog-do-db=hospital_db
+    networks:
+      - hospital_network
+    restart: unless-stopped
+
+  # MariaDB SLAVE - Guayaquil
+  guayaquil-db:
+    image: mariadb:10.6
+    container_name: guayaquil-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: hospital_db
+      MYSQL_USER: hospital_user
+      MYSQL_PASSWORD: hospital_pass
+    ports:
+      - "3307:3306"
+    volumes:
+      - guayaquil_data:/var/lib/mysql
+      - ./config/guayaquil-slave.cnf:/etc/mysql/conf.d/slave.cnf
+    command: >
+      --server-id=2
+      --relay-log=relay-log
+      --log-bin=mysql-bin
+      --binlog-format=ROW
+      --read-only=1
+    networks:
+      - hospital_network
+    depends_on:
+      - quito-db
+    restart: unless-stopped
+
+  # MariaDB SLAVE - Cuenca
+  cuenca-db:
+    image: mariadb:10.6
+    container_name: cuenca-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: hospital_db
+      MYSQL_USER: hospital_user
+      MYSQL_PASSWORD: hospital_pass
+    ports:
+      - "3308:3306"
+    volumes:
+      - cuenca_data:/var/lib/mysql
+      - ./config/cuenca-slave.cnf:/etc/mysql/conf.d/slave.cnf
+    command: >
+      --server-id=3
+      --relay-log=relay-log
+      --log-bin=mysql-bin
+      --binlog-format=ROW
+      --read-only=1
+    networks:
+      - hospital_network
+    depends_on:
+      - quito-db
+    restart: unless-stopped
+
+  # Zookeeper
+  zookeeper:
+    image: confluentinc/cp-zookeeper:latest
+    container_name: zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+      ZOOKEEPER_SYNC_LIMIT: 2
+      ZOOKEEPER_INIT_LIMIT: 5
+      ZOOKEEPER_MAX_CLIENT_CNXNS: 60
+    ports:
+      - "2181:2181"
+    volumes:
+      - zookeeper_data:/var/lib/zookeeper/data
+      - zookeeper_logs:/var/lib/zookeeper/log
+    networks:
+      - hospital_network
+    restart: unless-stopped
+
+  # Kafka Broker
+  kafka:
+    image: confluentinc/cp-kafka:7.2.2
+    container_name: kafka
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'true'
+      KAFKA_LOG_RETENTION_HOURS: 168
+      KAFKA_LOG_SEGMENT_BYTES: 1073741824
+    ports:
+      - "9092:9092"
+      - "29092:29092"
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    networks:
+      - hospital_network
+    depends_on:
+      - zookeeper
+    restart: unless-stopped
+
+volumes:
+  quito_data:
+    driver: local
+  guayaquil_data:
+    driver: local
+  cuenca_data:
+    driver: local
+  zookeeper_data:
+    driver: local
+  zookeeper_logs:
+    driver: local
+  kafka_data:
+    driver: local
+
+networks:
+  hospital_network:
+    driver: bridge
+    name: hospital_network

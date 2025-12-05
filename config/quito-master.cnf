@@ -1,0 +1,16 @@
+[mysqld]
+# Server identification
+server-id = 1
+
+# Binary logging
+log-bin = mysql-bin
+binlog-format = ROW
+binlog-do-db = hospital_db
+
+# Character set
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+
+# Performance tuning
+max_connections = 200
+innodb_buffer_pool_size = 256M

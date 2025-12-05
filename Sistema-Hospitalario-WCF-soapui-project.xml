@@ -1,0 +1,1930 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="d96ec022-4f31-45c2-87ef-8394e76db66d" activeEnvironment="Default" name="Sistema-Hospitalario-WCF" soapui-version="5.9.1" abortOnError="false" runType="SEQUENTIAL" xmlns:con="http://eviware.com/soapui/config"><con:settings/><con:interface xsi:type="con:WsdlInterface" id="df385dd6-340a-4bbe-97e6-7a2e24a257cf" wsaVersion="200508" name="WSHttpBinding_IAdminService" type="wsdl" bindingName="{http://tempuri.org/}WSHttpBinding_IAdminService" soapVersion="1_2" anonymous="optional" definition="http://localhost:58508/AdminService.svc?wsdl" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings/><con:definitionCache type="TEXT" rootPart="http://localhost:58508/AdminService.svc?wsdl"><con:part><con:url>http://localhost:58508/AdminService.svc?wsdl</con:url><con:content><![CDATA[<wsdl:definitions name="AdminService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://tempuri.org/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/">
+  <wsp:Policy wsu:Id="WSHttpBinding_IAdminService_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <wsaw:UsingAddressing/>
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:58508/AdminService.svc?xsd=xsd0" namespace="http://tempuri.org/"/>
+      <xsd:import schemaLocation="http://localhost:58508/AdminService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/"/>
+      <xsd:import schemaLocation="http://localhost:58508/AdminService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/WcfService1"/>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IAdminService_ObtenerCiudades_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerCiudades"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ObtenerCiudades_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerCiudadesResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ObtenerCiudadPorId_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerCiudadPorId"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ObtenerCiudadPorId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerCiudadPorIdResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_CrearCiudad_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearCiudad"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_CrearCiudad_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearCiudadResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ActualizarCiudad_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarCiudad"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ActualizarCiudad_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarCiudadResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_EliminarCiudad_InputMessage">
+    <wsdl:part name="parameters" element="tns:EliminarCiudad"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_EliminarCiudad_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EliminarCiudadResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ObtenerCentrosMedicos_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerCentrosMedicos"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ObtenerCentrosMedicos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerCentrosMedicosResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ObtenerCentroMedicoPorId_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerCentroMedicoPorId"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ObtenerCentroMedicoPorId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerCentroMedicoPorIdResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_CrearCentroMedico_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearCentroMedico"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_CrearCentroMedico_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearCentroMedicoResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ActualizarCentroMedico_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarCentroMedico"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ActualizarCentroMedico_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarCentroMedicoResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_EliminarCentroMedico_InputMessage">
+    <wsdl:part name="parameters" element="tns:EliminarCentroMedico"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_EliminarCentroMedico_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EliminarCentroMedicoResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ObtenerEspecialidades_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerEspecialidades"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ObtenerEspecialidades_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerEspecialidadesResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ObtenerEspecialidadPorId_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerEspecialidadPorId"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ObtenerEspecialidadPorId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerEspecialidadPorIdResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_CrearEspecialidad_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearEspecialidad"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_CrearEspecialidad_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearEspecialidadResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ActualizarEspecialidad_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarEspecialidad"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ActualizarEspecialidad_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarEspecialidadResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_EliminarEspecialidad_InputMessage">
+    <wsdl:part name="parameters" element="tns:EliminarEspecialidad"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_EliminarEspecialidad_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EliminarEspecialidadResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ObtenerMedicos_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerMedicos"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ObtenerMedicos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerMedicosResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ObtenerMedicoPorId_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerMedicoPorId"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ObtenerMedicoPorId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerMedicoPorIdResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_CrearMedico_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearMedico"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_CrearMedico_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearMedicoResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ActualizarMedico_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarMedico"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ActualizarMedico_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarMedicoResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_EliminarMedico_InputMessage">
+    <wsdl:part name="parameters" element="tns:EliminarMedico"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_EliminarMedico_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EliminarMedicoResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ObtenerEmpleados_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerEmpleados"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ObtenerEmpleados_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerEmpleadosResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ObtenerEmpleadoPorId_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerEmpleadoPorId"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ObtenerEmpleadoPorId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerEmpleadoPorIdResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_CrearEmpleado_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearEmpleado"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_CrearEmpleado_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearEmpleadoResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ActualizarEmpleado_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarEmpleado"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_ActualizarEmpleado_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarEmpleadoResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_EliminarEmpleado_InputMessage">
+    <wsdl:part name="parameters" element="tns:EliminarEmpleado"/>
+  </wsdl:message>
+  <wsdl:message name="IAdminService_EliminarEmpleado_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EliminarEmpleadoResponse"/>
+  </wsdl:message>
+  <wsdl:portType name="IAdminService">
+    <wsdl:operation name="ObtenerCiudades">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/ObtenerCiudades" message="tns:IAdminService_ObtenerCiudades_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/ObtenerCiudadesResponse" message="tns:IAdminService_ObtenerCiudades_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerCiudadPorId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/ObtenerCiudadPorId" message="tns:IAdminService_ObtenerCiudadPorId_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/ObtenerCiudadPorIdResponse" message="tns:IAdminService_ObtenerCiudadPorId_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="CrearCiudad">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/CrearCiudad" message="tns:IAdminService_CrearCiudad_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/CrearCiudadResponse" message="tns:IAdminService_CrearCiudad_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarCiudad">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/ActualizarCiudad" message="tns:IAdminService_ActualizarCiudad_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/ActualizarCiudadResponse" message="tns:IAdminService_ActualizarCiudad_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="EliminarCiudad">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/EliminarCiudad" message="tns:IAdminService_EliminarCiudad_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/EliminarCiudadResponse" message="tns:IAdminService_EliminarCiudad_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerCentrosMedicos">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/ObtenerCentrosMedicos" message="tns:IAdminService_ObtenerCentrosMedicos_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/ObtenerCentrosMedicosResponse" message="tns:IAdminService_ObtenerCentrosMedicos_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerCentroMedicoPorId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/ObtenerCentroMedicoPorId" message="tns:IAdminService_ObtenerCentroMedicoPorId_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/ObtenerCentroMedicoPorIdResponse" message="tns:IAdminService_ObtenerCentroMedicoPorId_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="CrearCentroMedico">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/CrearCentroMedico" message="tns:IAdminService_CrearCentroMedico_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/CrearCentroMedicoResponse" message="tns:IAdminService_CrearCentroMedico_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarCentroMedico">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/ActualizarCentroMedico" message="tns:IAdminService_ActualizarCentroMedico_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/ActualizarCentroMedicoResponse" message="tns:IAdminService_ActualizarCentroMedico_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="EliminarCentroMedico">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/EliminarCentroMedico" message="tns:IAdminService_EliminarCentroMedico_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/EliminarCentroMedicoResponse" message="tns:IAdminService_EliminarCentroMedico_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerEspecialidades">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/ObtenerEspecialidades" message="tns:IAdminService_ObtenerEspecialidades_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/ObtenerEspecialidadesResponse" message="tns:IAdminService_ObtenerEspecialidades_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerEspecialidadPorId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/ObtenerEspecialidadPorId" message="tns:IAdminService_ObtenerEspecialidadPorId_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/ObtenerEspecialidadPorIdResponse" message="tns:IAdminService_ObtenerEspecialidadPorId_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="CrearEspecialidad">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/CrearEspecialidad" message="tns:IAdminService_CrearEspecialidad_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/CrearEspecialidadResponse" message="tns:IAdminService_CrearEspecialidad_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarEspecialidad">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/ActualizarEspecialidad" message="tns:IAdminService_ActualizarEspecialidad_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/ActualizarEspecialidadResponse" message="tns:IAdminService_ActualizarEspecialidad_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="EliminarEspecialidad">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/EliminarEspecialidad" message="tns:IAdminService_EliminarEspecialidad_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/EliminarEspecialidadResponse" message="tns:IAdminService_EliminarEspecialidad_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMedicos">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/ObtenerMedicos" message="tns:IAdminService_ObtenerMedicos_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/ObtenerMedicosResponse" message="tns:IAdminService_ObtenerMedicos_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMedicoPorId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/ObtenerMedicoPorId" message="tns:IAdminService_ObtenerMedicoPorId_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/ObtenerMedicoPorIdResponse" message="tns:IAdminService_ObtenerMedicoPorId_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="CrearMedico">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/CrearMedico" message="tns:IAdminService_CrearMedico_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/CrearMedicoResponse" message="tns:IAdminService_CrearMedico_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarMedico">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/ActualizarMedico" message="tns:IAdminService_ActualizarMedico_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/ActualizarMedicoResponse" message="tns:IAdminService_ActualizarMedico_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="EliminarMedico">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/EliminarMedico" message="tns:IAdminService_EliminarMedico_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/EliminarMedicoResponse" message="tns:IAdminService_EliminarMedico_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerEmpleados">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/ObtenerEmpleados" message="tns:IAdminService_ObtenerEmpleados_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/ObtenerEmpleadosResponse" message="tns:IAdminService_ObtenerEmpleados_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerEmpleadoPorId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/ObtenerEmpleadoPorId" message="tns:IAdminService_ObtenerEmpleadoPorId_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/ObtenerEmpleadoPorIdResponse" message="tns:IAdminService_ObtenerEmpleadoPorId_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="CrearEmpleado">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/CrearEmpleado" message="tns:IAdminService_CrearEmpleado_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/CrearEmpleadoResponse" message="tns:IAdminService_CrearEmpleado_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarEmpleado">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/ActualizarEmpleado" message="tns:IAdminService_ActualizarEmpleado_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/ActualizarEmpleadoResponse" message="tns:IAdminService_ActualizarEmpleado_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="EliminarEmpleado">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/EliminarEmpleado" message="tns:IAdminService_EliminarEmpleado_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/EliminarEmpleadoResponse" message="tns:IAdminService_EliminarEmpleado_OutputMessage"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WSHttpBinding_IAdminService" type="tns:IAdminService">
+    <wsp:PolicyReference URI="#WSHttpBinding_IAdminService_policy"/>
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="ObtenerCiudades">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/ObtenerCiudades" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerCiudadPorId">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/ObtenerCiudadPorId" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearCiudad">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/CrearCiudad" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarCiudad">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/ActualizarCiudad" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EliminarCiudad">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/EliminarCiudad" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerCentrosMedicos">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/ObtenerCentrosMedicos" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerCentroMedicoPorId">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/ObtenerCentroMedicoPorId" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearCentroMedico">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/CrearCentroMedico" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarCentroMedico">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/ActualizarCentroMedico" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EliminarCentroMedico">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/EliminarCentroMedico" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerEspecialidades">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/ObtenerEspecialidades" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerEspecialidadPorId">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/ObtenerEspecialidadPorId" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearEspecialidad">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/CrearEspecialidad" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarEspecialidad">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/ActualizarEspecialidad" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EliminarEspecialidad">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/EliminarEspecialidad" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMedicos">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/ObtenerMedicos" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMedicoPorId">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/ObtenerMedicoPorId" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearMedico">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/CrearMedico" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarMedico">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/ActualizarMedico" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EliminarMedico">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/EliminarMedico" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerEmpleados">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/ObtenerEmpleados" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerEmpleadoPorId">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/ObtenerEmpleadoPorId" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearEmpleado">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/CrearEmpleado" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarEmpleado">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/ActualizarEmpleado" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EliminarEmpleado">
+      <soap12:operation soapAction="http://tempuri.org/IAdminService/EliminarEmpleado" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="AdminService">
+    <wsdl:port name="WSHttpBinding_IAdminService" binding="tns:WSHttpBinding_IAdminService">
+      <soap12:address location="http://localhost:58508/AdminService.svc"/>
+      <wsa10:EndpointReference>
+        <wsa10:Address>http://localhost:58508/AdminService.svc</wsa10:Address>
+      </wsa10:EndpointReference>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>]]></con:content><con:type>http://schemas.xmlsoap.org/wsdl/</con:type></con:part><con:part><con:url>http://localhost:58508/AdminService.svc?xsd=xsd0</con:url><con:content><![CDATA[<xs:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://tempuri.org/">
+  <xs:import schemaLocation="http://localhost:58508/AdminService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/WcfService1"/>
+  <xs:element name="ObtenerCiudades">
+    <xs:complexType>
+      <xs:sequence/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerCiudadesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerCiudadesResult" nillable="true" type="q1:OperationResultOfArrayOfCiudadDTOAJw_PARbn" xmlns:q1="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerCiudadPorId">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerCiudadPorIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerCiudadPorIdResult" nillable="true" type="q2:OperationResultOfCiudadDTOAJw_PARbn" xmlns:q2="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CrearCiudad">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ciudad" nillable="true" type="q3:CiudadDTO" xmlns:q3="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CrearCiudadResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CrearCiudadResult" nillable="true" type="q4:OperationResultOfint" xmlns:q4="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarCiudad">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ciudad" nillable="true" type="q5:CiudadDTO" xmlns:q5="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarCiudadResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarCiudadResult" nillable="true" type="q6:OperationResultOfboolean" xmlns:q6="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarCiudad">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarCiudadResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="EliminarCiudadResult" nillable="true" type="q7:OperationResultOfboolean" xmlns:q7="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerCentrosMedicos">
+    <xs:complexType>
+      <xs:sequence/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerCentrosMedicosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerCentrosMedicosResult" nillable="true" type="q8:OperationResultOfArrayOfCentroMedicoDTOAJw_PARbn" xmlns:q8="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerCentroMedicoPorId">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerCentroMedicoPorIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerCentroMedicoPorIdResult" nillable="true" type="q9:OperationResultOfCentroMedicoDTOAJw_PARbn" xmlns:q9="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CrearCentroMedico">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="centroMedico" nillable="true" type="q10:CentroMedicoDTO" xmlns:q10="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CrearCentroMedicoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CrearCentroMedicoResult" nillable="true" type="q11:OperationResultOfint" xmlns:q11="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarCentroMedico">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="centroMedico" nillable="true" type="q12:CentroMedicoDTO" xmlns:q12="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarCentroMedicoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarCentroMedicoResult" nillable="true" type="q13:OperationResultOfboolean" xmlns:q13="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarCentroMedico">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarCentroMedicoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="EliminarCentroMedicoResult" nillable="true" type="q14:OperationResultOfboolean" xmlns:q14="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerEspecialidades">
+    <xs:complexType>
+      <xs:sequence/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerEspecialidadesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerEspecialidadesResult" nillable="true" type="q15:OperationResultOfArrayOfEspecialidadDTOAJw_PARbn" xmlns:q15="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerEspecialidadPorId">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerEspecialidadPorIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerEspecialidadPorIdResult" nillable="true" type="q16:OperationResultOfEspecialidadDTOAJw_PARbn" xmlns:q16="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CrearEspecialidad">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="especialidad" nillable="true" type="q17:EspecialidadDTO" xmlns:q17="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CrearEspecialidadResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CrearEspecialidadResult" nillable="true" type="q18:OperationResultOfint" xmlns:q18="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarEspecialidad">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="especialidad" nillable="true" type="q19:EspecialidadDTO" xmlns:q19="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarEspecialidadResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarEspecialidadResult" nillable="true" type="q20:OperationResultOfboolean" xmlns:q20="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarEspecialidad">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarEspecialidadResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="EliminarEspecialidadResult" nillable="true" type="q21:OperationResultOfboolean" xmlns:q21="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerMedicos">
+    <xs:complexType>
+      <xs:sequence/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerMedicosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerMedicosResult" nillable="true" type="q22:OperationResultOfArrayOfMedicoDTOAJw_PARbn" xmlns:q22="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerMedicoPorId">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerMedicoPorIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerMedicoPorIdResult" nillable="true" type="q23:OperationResultOfMedicoDTOAJw_PARbn" xmlns:q23="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CrearMedico">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="medico" nillable="true" type="q24:MedicoDTO" xmlns:q24="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CrearMedicoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CrearMedicoResult" nillable="true" type="q25:OperationResultOfint" xmlns:q25="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarMedico">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="medico" nillable="true" type="q26:MedicoDTO" xmlns:q26="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarMedicoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarMedicoResult" nillable="true" type="q27:OperationResultOfboolean" xmlns:q27="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarMedico">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarMedicoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="EliminarMedicoResult" nillable="true" type="q28:OperationResultOfboolean" xmlns:q28="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerEmpleados">
+    <xs:complexType>
+      <xs:sequence/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerEmpleadosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerEmpleadosResult" nillable="true" type="q29:OperationResultOfArrayOfEmpleadoDTOAJw_PARbn" xmlns:q29="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerEmpleadoPorId">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerEmpleadoPorIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerEmpleadoPorIdResult" nillable="true" type="q30:OperationResultOfEmpleadoDTOAJw_PARbn" xmlns:q30="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CrearEmpleado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="empleado" nillable="true" type="q31:EmpleadoDTO" xmlns:q31="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CrearEmpleadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CrearEmpleadoResult" nillable="true" type="q32:OperationResultOfint" xmlns:q32="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarEmpleado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="empleado" nillable="true" type="q33:EmpleadoDTO" xmlns:q33="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarEmpleadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarEmpleadoResult" nillable="true" type="q34:OperationResultOfboolean" xmlns:q34="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarEmpleado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarEmpleadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="EliminarEmpleadoResult" nillable="true" type="q35:OperationResultOfboolean" xmlns:q35="http://schemas.datacontract.org/2004/07/WcfService1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>]]></con:content><con:type>http://www.w3.org/2001/XMLSchema</con:type></con:part><con:part><con:url>http://localhost:58508/AdminService.svc?xsd=xsd2</con:url><con:content><![CDATA[<xs:schema elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WcfService1" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.datacontract.org/2004/07/WcfService1">
+  <xs:complexType name="OperationResultOfArrayOfCiudadDTOAJw_PARbn">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="OperationResultOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/WcfService1" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfCiudadDTO" Namespace="http://schemas.datacontract.org/2004/07/WcfService1"/>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Data" nillable="true" type="tns:ArrayOfCiudadDTO"/>
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Success" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OperationResultOfArrayOfCiudadDTOAJw_PARbn" nillable="true" type="tns:OperationResultOfArrayOfCiudadDTOAJw_PARbn"/>
+  <xs:complexType name="ArrayOfCiudadDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CiudadDTO" nillable="true" type="tns:CiudadDTO"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCiudadDTO" nillable="true" type="tns:ArrayOfCiudadDTO"/>
+  <xs:complexType name="CiudadDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreatedAt" nillable="true" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="Id" type="xs:int"/>
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="UpdatedAt" nillable="true" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CiudadDTO" nillable="true" type="tns:CiudadDTO"/>
+  <xs:complexType name="OperationResultOfCiudadDTOAJw_PARbn">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="OperationResultOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/WcfService1" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CiudadDTO" Namespace="http://schemas.datacontract.org/2004/07/WcfService1"/>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Data" nillable="true" type="tns:CiudadDTO"/>
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Success" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OperationResultOfCiudadDTOAJw_PARbn" nillable="true" type="tns:OperationResultOfCiudadDTOAJw_PARbn"/>
+  <xs:complexType name="OperationResultOfint">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="OperationResultOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/WcfService1" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="int" Namespace="http://www.w3.org/2001/XMLSchema"/>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Data" type="xs:int"/>
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Success" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OperationResultOfint" nillable="true" type="tns:OperationResultOfint"/>
+  <xs:complexType name="OperationResultOfboolean">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="OperationResultOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/WcfService1" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="boolean" Namespace="http://www.w3.org/2001/XMLSchema"/>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Data" type="xs:boolean"/>
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Success" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OperationResultOfboolean" nillable="true" type="tns:OperationResultOfboolean"/>
+  <xs:complexType name="OperationResultOfArrayOfCentroMedicoDTOAJw_PARbn">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="OperationResultOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/WcfService1" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfCentroMedicoDTO" Namespace="http://schemas.datacontract.org/2004/07/WcfService1"/>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Data" nillable="true" type="tns:ArrayOfCentroMedicoDTO"/>
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Success" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OperationResultOfArrayOfCentroMedicoDTOAJw_PARbn" nillable="true" type="tns:OperationResultOfArrayOfCentroMedicoDTOAJw_PARbn"/>
+  <xs:complexType name="ArrayOfCentroMedicoDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CentroMedicoDTO" nillable="true" type="tns:CentroMedicoDTO"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCentroMedicoDTO" nillable="true" type="tns:ArrayOfCentroMedicoDTO"/>
+  <xs:complexType name="CentroMedicoDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CiudadId" type="xs:int"/>
+      <xs:element minOccurs="0" name="CiudadNombre" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="CreatedAt" nillable="true" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="Direccion" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Id" type="xs:int"/>
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Telefono" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="UpdatedAt" nillable="true" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CentroMedicoDTO" nillable="true" type="tns:CentroMedicoDTO"/>
+  <xs:complexType name="OperationResultOfCentroMedicoDTOAJw_PARbn">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="OperationResultOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/WcfService1" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CentroMedicoDTO" Namespace="http://schemas.datacontract.org/2004/07/WcfService1"/>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Data" nillable="true" type="tns:CentroMedicoDTO"/>
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Success" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OperationResultOfCentroMedicoDTOAJw_PARbn" nillable="true" type="tns:OperationResultOfCentroMedicoDTOAJw_PARbn"/>
+  <xs:complexType name="OperationResultOfArrayOfEspecialidadDTOAJw_PARbn">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="OperationResultOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/WcfService1" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfEspecialidadDTO" Namespace="http://schemas.datacontract.org/2004/07/WcfService1"/>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Data" nillable="true" type="tns:ArrayOfEspecialidadDTO"/>
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Success" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OperationResultOfArrayOfEspecialidadDTOAJw_PARbn" nillable="true" type="tns:OperationResultOfArrayOfEspecialidadDTOAJw_PARbn"/>
+  <xs:complexType name="ArrayOfEspecialidadDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="EspecialidadDTO" nillable="true" type="tns:EspecialidadDTO"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfEspecialidadDTO" nillable="true" type="tns:ArrayOfEspecialidadDTO"/>
+  <xs:complexType name="EspecialidadDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreatedAt" nillable="true" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Id" type="xs:int"/>
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="UpdatedAt" nillable="true" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EspecialidadDTO" nillable="true" type="tns:EspecialidadDTO"/>
+  <xs:complexType name="OperationResultOfEspecialidadDTOAJw_PARbn">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="OperationResultOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/WcfService1" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="EspecialidadDTO" Namespace="http://schemas.datacontract.org/2004/07/WcfService1"/>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Data" nillable="true" type="tns:EspecialidadDTO"/>
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Success" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OperationResultOfEspecialidadDTOAJw_PARbn" nillable="true" type="tns:OperationResultOfEspecialidadDTOAJw_PARbn"/>
+  <xs:complexType name="OperationResultOfArrayOfMedicoDTOAJw_PARbn">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="OperationResultOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/WcfService1" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfMedicoDTO" Namespace="http://schemas.datacontract.org/2004/07/WcfService1"/>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Data" nillable="true" type="tns:ArrayOfMedicoDTO"/>
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Success" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OperationResultOfArrayOfMedicoDTOAJw_PARbn" nillable="true" type="tns:OperationResultOfArrayOfMedicoDTOAJw_PARbn"/>
+  <xs:complexType name="ArrayOfMedicoDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MedicoDTO" nillable="true" type="tns:MedicoDTO"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMedicoDTO" nillable="true" type="tns:ArrayOfMedicoDTO"/>
+  <xs:complexType name="MedicoDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Activo" type="xs:boolean"/>
+      <xs:element minOccurs="0" name="Apellido" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Cedula" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="CentroMedicoNombre" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Correo" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="CreatedAt" nillable="true" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="EspecialidadNombre" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Id" type="xs:int"/>
+      <xs:element minOccurs="0" name="IdCentroMedico" type="xs:int"/>
+      <xs:element minOccurs="0" name="IdEspecialidad" type="xs:int"/>
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Rol" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Telefono" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="UpdatedAt" nillable="true" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MedicoDTO" nillable="true" type="tns:MedicoDTO"/>
+  <xs:complexType name="OperationResultOfMedicoDTOAJw_PARbn">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="OperationResultOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/WcfService1" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="MedicoDTO" Namespace="http://schemas.datacontract.org/2004/07/WcfService1"/>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Data" nillable="true" type="tns:MedicoDTO"/>
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Success" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OperationResultOfMedicoDTOAJw_PARbn" nillable="true" type="tns:OperationResultOfMedicoDTOAJw_PARbn"/>
+  <xs:complexType name="OperationResultOfArrayOfEmpleadoDTOAJw_PARbn">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="OperationResultOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/WcfService1" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfEmpleadoDTO" Namespace="http://schemas.datacontract.org/2004/07/WcfService1"/>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Data" nillable="true" type="tns:ArrayOfEmpleadoDTO"/>
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Success" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OperationResultOfArrayOfEmpleadoDTOAJw_PARbn" nillable="true" type="tns:OperationResultOfArrayOfEmpleadoDTOAJw_PARbn"/>
+  <xs:complexType name="ArrayOfEmpleadoDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="EmpleadoDTO" nillable="true" type="tns:EmpleadoDTO"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfEmpleadoDTO" nillable="true" type="tns:ArrayOfEmpleadoDTO"/>
+  <xs:complexType name="EmpleadoDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Activo" type="xs:boolean"/>
+      <xs:element minOccurs="0" name="Apellido" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Cargo" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Cedula" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="CentroMedicoNombre" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Correo" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="CreatedAt" nillable="true" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="Id" type="xs:int"/>
+      <xs:element minOccurs="0" name="IdCentroMedico" type="xs:int"/>
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Rol" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Telefono" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="UpdatedAt" nillable="true" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EmpleadoDTO" nillable="true" type="tns:EmpleadoDTO"/>
+  <xs:complexType name="OperationResultOfEmpleadoDTOAJw_PARbn">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="OperationResultOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/WcfService1" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="EmpleadoDTO" Namespace="http://schemas.datacontract.org/2004/07/WcfService1"/>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Data" nillable="true" type="tns:EmpleadoDTO"/>
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="Success" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OperationResultOfEmpleadoDTOAJw_PARbn" nillable="true" type="tns:OperationResultOfEmpleadoDTOAJw_PARbn"/>
+</xs:schema>]]></con:content><con:type>http://www.w3.org/2001/XMLSchema</con:type></con:part><con:part><con:url>http://localhost:58508/AdminService.svc?xsd=xsd1</con:url><con:content><![CDATA[<xs:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.microsoft.com/2003/10/Serialization/">
+  <xs:element name="anyType" nillable="true" type="xs:anyType"/>
+  <xs:element name="anyURI" nillable="true" type="xs:anyURI"/>
+  <xs:element name="base64Binary" nillable="true" type="xs:base64Binary"/>
+  <xs:element name="boolean" nillable="true" type="xs:boolean"/>
+  <xs:element name="byte" nillable="true" type="xs:byte"/>
+  <xs:element name="dateTime" nillable="true" type="xs:dateTime"/>
+  <xs:element name="decimal" nillable="true" type="xs:decimal"/>
+  <xs:element name="double" nillable="true" type="xs:double"/>
+  <xs:element name="float" nillable="true" type="xs:float"/>
+  <xs:element name="int" nillable="true" type="xs:int"/>
+  <xs:element name="long" nillable="true" type="xs:long"/>
+  <xs:element name="QName" nillable="true" type="xs:QName"/>
+  <xs:element name="short" nillable="true" type="xs:short"/>
+  <xs:element name="string" nillable="true" type="xs:string"/>
+  <xs:element name="unsignedByte" nillable="true" type="xs:unsignedByte"/>
+  <xs:element name="unsignedInt" nillable="true" type="xs:unsignedInt"/>
+  <xs:element name="unsignedLong" nillable="true" type="xs:unsignedLong"/>
+  <xs:element name="unsignedShort" nillable="true" type="xs:unsignedShort"/>
+  <xs:element name="char" nillable="true" type="tns:char"/>
+  <xs:simpleType name="char">
+    <xs:restriction base="xs:int"/>
+  </xs:simpleType>
+  <xs:element name="duration" nillable="true" type="tns:duration"/>
+  <xs:simpleType name="duration">
+    <xs:restriction base="xs:duration">
+      <xs:pattern value="\-?P(\d*D)?(T(\d*H)?(\d*M)?(\d*(\.\d*)?S)?)?"/>
+      <xs:minInclusive value="-P10675199DT2H48M5.4775808S"/>
+      <xs:maxInclusive value="P10675199DT2H48M5.4775807S"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="guid" nillable="true" type="tns:guid"/>
+  <xs:simpleType name="guid">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:attribute name="FactoryType" type="xs:QName"/>
+  <xs:attribute name="Id" type="xs:ID"/>
+  <xs:attribute name="Ref" type="xs:IDREF"/>
+</xs:schema>]]></con:content><con:type>http://www.w3.org/2001/XMLSchema</con:type></con:part></con:definitionCache><con:endpoints><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint></con:endpoints><con:operation id="ea65bc89-faec-49eb-a1d5-9e2b91a3975c" isOneWay="false" action="http://tempuri.org/IAdminService/ActualizarCentroMedico" name="ActualizarCentroMedico" bindingOperationName="ActualizarCentroMedico" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="75e6d071-4f4e-4977-9137-ba20bc911c55" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ActualizarCentroMedico>\r
+         <!--Optional:-->\r
+         <tem:centroMedico>\r
+            <!--Optional:-->\r
+            <wcf:CiudadId>?</wcf:CiudadId>\r
+            <!--Optional:-->\r
+            <wcf:CiudadNombre>?</wcf:CiudadNombre>\r
+            <!--Optional:-->\r
+            <wcf:CreatedAt>?</wcf:CreatedAt>\r
+            <!--Optional:-->\r
+            <wcf:Direccion>?</wcf:Direccion>\r
+            <!--Optional:-->\r
+            <wcf:Email>?</wcf:Email>\r
+            <!--Optional:-->\r
+            <wcf:Id>?</wcf:Id>\r
+            <!--Optional:-->\r
+            <wcf:Nombre>?</wcf:Nombre>\r
+            <!--Optional:-->\r
+            <wcf:Telefono>?</wcf:Telefono>\r
+            <!--Optional:-->\r
+            <wcf:UpdatedAt>?</wcf:UpdatedAt>\r
+         </tem:centroMedico>\r
+      </tem:ActualizarCentroMedico>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/ActualizarCentroMedico"/></con:call></con:operation><con:operation id="8a2878ae-3291-4634-a31b-2df3d61edb48" isOneWay="false" action="http://tempuri.org/IAdminService/ActualizarCiudad" name="ActualizarCiudad" bindingOperationName="ActualizarCiudad" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="1e9e96e5-2473-4ca8-ab73-2733855dc55b" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ActualizarCiudad>\r
+         <!--Optional:-->\r
+         <tem:ciudad>\r
+            <!--Optional:-->\r
+            <wcf:CreatedAt>?</wcf:CreatedAt>\r
+            <!--Optional:-->\r
+            <wcf:Id>?</wcf:Id>\r
+            <!--Optional:-->\r
+            <wcf:Nombre>?</wcf:Nombre>\r
+            <!--Optional:-->\r
+            <wcf:UpdatedAt>?</wcf:UpdatedAt>\r
+         </tem:ciudad>\r
+      </tem:ActualizarCiudad>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/ActualizarCiudad"/></con:call></con:operation><con:operation id="7e7d4ca5-afbf-460c-8bcb-103a5a97d12a" isOneWay="false" action="http://tempuri.org/IAdminService/ActualizarEmpleado" name="ActualizarEmpleado" bindingOperationName="ActualizarEmpleado" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="d545d449-d143-44ad-a43b-f5ab30674ade" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ActualizarEmpleado>\r
+         <!--Optional:-->\r
+         <tem:empleado>\r
+            <!--Optional:-->\r
+            <wcf:Activo>?</wcf:Activo>\r
+            <!--Optional:-->\r
+            <wcf:Apellido>?</wcf:Apellido>\r
+            <!--Optional:-->\r
+            <wcf:Cargo>?</wcf:Cargo>\r
+            <!--Optional:-->\r
+            <wcf:Cedula>?</wcf:Cedula>\r
+            <!--Optional:-->\r
+            <wcf:CentroMedicoNombre>?</wcf:CentroMedicoNombre>\r
+            <!--Optional:-->\r
+            <wcf:Correo>?</wcf:Correo>\r
+            <!--Optional:-->\r
+            <wcf:CreatedAt>?</wcf:CreatedAt>\r
+            <!--Optional:-->\r
+            <wcf:Id>?</wcf:Id>\r
+            <!--Optional:-->\r
+            <wcf:IdCentroMedico>?</wcf:IdCentroMedico>\r
+            <!--Optional:-->\r
+            <wcf:Nombre>?</wcf:Nombre>\r
+            <!--Optional:-->\r
+            <wcf:Rol>?</wcf:Rol>\r
+            <!--Optional:-->\r
+            <wcf:Telefono>?</wcf:Telefono>\r
+            <!--Optional:-->\r
+            <wcf:UpdatedAt>?</wcf:UpdatedAt>\r
+         </tem:empleado>\r
+      </tem:ActualizarEmpleado>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/ActualizarEmpleado"/></con:call></con:operation><con:operation id="ae652d4d-bea4-40b4-84a1-6d6895c5eae5" isOneWay="false" action="http://tempuri.org/IAdminService/ActualizarEspecialidad" name="ActualizarEspecialidad" bindingOperationName="ActualizarEspecialidad" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="449fdddc-8c98-4a6e-98f4-0cb72cbd9128" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ActualizarEspecialidad>\r
+         <!--Optional:-->\r
+         <tem:especialidad>\r
+            <!--Optional:-->\r
+            <wcf:CreatedAt>?</wcf:CreatedAt>\r
+            <!--Optional:-->\r
+            <wcf:Descripcion>?</wcf:Descripcion>\r
+            <!--Optional:-->\r
+            <wcf:Id>?</wcf:Id>\r
+            <!--Optional:-->\r
+            <wcf:Nombre>?</wcf:Nombre>\r
+            <!--Optional:-->\r
+            <wcf:UpdatedAt>?</wcf:UpdatedAt>\r
+         </tem:especialidad>\r
+      </tem:ActualizarEspecialidad>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/ActualizarEspecialidad"/></con:call></con:operation><con:operation id="f71db82e-d5cd-4ed5-b909-0719b1a58c6f" isOneWay="false" action="http://tempuri.org/IAdminService/ActualizarMedico" name="ActualizarMedico" bindingOperationName="ActualizarMedico" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="a212280b-378d-4459-9a52-445fd134da3e" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ActualizarMedico>\r
+         <!--Optional:-->\r
+         <tem:medico>\r
+            <!--Optional:-->\r
+            <wcf:Activo>?</wcf:Activo>\r
+            <!--Optional:-->\r
+            <wcf:Apellido>?</wcf:Apellido>\r
+            <!--Optional:-->\r
+            <wcf:Cedula>?</wcf:Cedula>\r
+            <!--Optional:-->\r
+            <wcf:CentroMedicoNombre>?</wcf:CentroMedicoNombre>\r
+            <!--Optional:-->\r
+            <wcf:Correo>?</wcf:Correo>\r
+            <!--Optional:-->\r
+            <wcf:CreatedAt>?</wcf:CreatedAt>\r
+            <!--Optional:-->\r
+            <wcf:EspecialidadNombre>?</wcf:EspecialidadNombre>\r
+            <!--Optional:-->\r
+            <wcf:Id>?</wcf:Id>\r
+            <!--Optional:-->\r
+            <wcf:IdCentroMedico>?</wcf:IdCentroMedico>\r
+            <!--Optional:-->\r
+            <wcf:IdEspecialidad>?</wcf:IdEspecialidad>\r
+            <!--Optional:-->\r
+            <wcf:Nombre>?</wcf:Nombre>\r
+            <!--Optional:-->\r
+            <wcf:Rol>?</wcf:Rol>\r
+            <!--Optional:-->\r
+            <wcf:Telefono>?</wcf:Telefono>\r
+            <!--Optional:-->\r
+            <wcf:UpdatedAt>?</wcf:UpdatedAt>\r
+         </tem:medico>\r
+      </tem:ActualizarMedico>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/ActualizarMedico"/></con:call></con:operation><con:operation id="4ea8d777-b49e-4efb-8c63-d56457db8775" isOneWay="false" action="http://tempuri.org/IAdminService/CrearCentroMedico" name="CrearCentroMedico" bindingOperationName="CrearCentroMedico" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="eade69dc-47c4-43ee-ab0d-931e54e0e3f7" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:CrearCentroMedico>\r
+         <!--Optional:-->\r
+         <tem:centroMedico>\r
+            <!--Optional:-->\r
+            <wcf:CiudadId>?</wcf:CiudadId>\r
+            <!--Optional:-->\r
+            <wcf:CiudadNombre>?</wcf:CiudadNombre>\r
+            <!--Optional:-->\r
+            <wcf:CreatedAt>?</wcf:CreatedAt>\r
+            <!--Optional:-->\r
+            <wcf:Direccion>?</wcf:Direccion>\r
+            <!--Optional:-->\r
+            <wcf:Email>?</wcf:Email>\r
+            <!--Optional:-->\r
+            <wcf:Id>?</wcf:Id>\r
+            <!--Optional:-->\r
+            <wcf:Nombre>?</wcf:Nombre>\r
+            <!--Optional:-->\r
+            <wcf:Telefono>?</wcf:Telefono>\r
+            <!--Optional:-->\r
+            <wcf:UpdatedAt>?</wcf:UpdatedAt>\r
+         </tem:centroMedico>\r
+      </tem:CrearCentroMedico>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/CrearCentroMedico"/></con:call></con:operation><con:operation id="08c342de-527e-4ba1-a64c-5549678a7376" isOneWay="false" action="http://tempuri.org/IAdminService/CrearCiudad" name="CrearCiudad" bindingOperationName="CrearCiudad" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="b239662a-5498-4bfd-a026-2c3700057760" name="Request 1" useWsAddressing="true"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<s:Envelope xmlns:s="http://www.w3.org/2003/05/soap-envelope"
+            xmlns:a="http://www.w3.org/2005/08/addressing"
+            xmlns:tem="http://tempuri.org/"
+            xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">
+   <s:Header>
+      <a:Action s:mustUnderstand="1">http://tempuri.org/IAdminService/CrearCiudad</a:Action>
+      <a:MessageID>urn:uuid:12345-67890-abcdef</a:MessageID>
+      <a:To s:mustUnderstand="1">http://localhost:58508/AdminService.svc</a:To>
+   </s:Header>
+   <s:Body>
+      <tem:CrearCiudad>
+         <tem:ciudad>
+            <wcf:Nombre>QUITOS</wcf:Nombre>
+         </tem:ciudad>
+      </tem:CrearCiudad>
+   </s:Body>
+</s:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/CrearCiudad"/><con:wsrmConfig version="1.2"/></con:call></con:operation><con:operation id="cc0a1842-e22a-411a-9232-ee7d8946780c" isOneWay="false" action="http://tempuri.org/IAdminService/CrearEmpleado" name="CrearEmpleado" bindingOperationName="CrearEmpleado" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="5d49b4f1-b718-464c-b667-7dfe10415827" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:CrearEmpleado>\r
+         <!--Optional:-->\r
+         <tem:empleado>\r
+            <!--Optional:-->\r
+            <wcf:Activo>?</wcf:Activo>\r
+            <!--Optional:-->\r
+            <wcf:Apellido>?</wcf:Apellido>\r
+            <!--Optional:-->\r
+            <wcf:Cargo>?</wcf:Cargo>\r
+            <!--Optional:-->\r
+            <wcf:Cedula>?</wcf:Cedula>\r
+            <!--Optional:-->\r
+            <wcf:CentroMedicoNombre>?</wcf:CentroMedicoNombre>\r
+            <!--Optional:-->\r
+            <wcf:Correo>?</wcf:Correo>\r
+            <!--Optional:-->\r
+            <wcf:CreatedAt>?</wcf:CreatedAt>\r
+            <!--Optional:-->\r
+            <wcf:Id>?</wcf:Id>\r
+            <!--Optional:-->\r
+            <wcf:IdCentroMedico>?</wcf:IdCentroMedico>\r
+            <!--Optional:-->\r
+            <wcf:Nombre>?</wcf:Nombre>\r
+            <!--Optional:-->\r
+            <wcf:Rol>?</wcf:Rol>\r
+            <!--Optional:-->\r
+            <wcf:Telefono>?</wcf:Telefono>\r
+            <!--Optional:-->\r
+            <wcf:UpdatedAt>?</wcf:UpdatedAt>\r
+         </tem:empleado>\r
+      </tem:CrearEmpleado>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/CrearEmpleado"/></con:call></con:operation><con:operation id="489c4c51-51c6-437d-b226-887fdb330190" isOneWay="false" action="http://tempuri.org/IAdminService/CrearEspecialidad" name="CrearEspecialidad" bindingOperationName="CrearEspecialidad" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="191df2ff-5880-4d39-8c7f-a702133c7128" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:CrearEspecialidad>\r
+         <!--Optional:-->\r
+         <tem:especialidad>\r
+            <!--Optional:-->\r
+            <wcf:CreatedAt>?</wcf:CreatedAt>\r
+            <!--Optional:-->\r
+            <wcf:Descripcion>?</wcf:Descripcion>\r
+            <!--Optional:-->\r
+            <wcf:Id>?</wcf:Id>\r
+            <!--Optional:-->\r
+            <wcf:Nombre>?</wcf:Nombre>\r
+            <!--Optional:-->\r
+            <wcf:UpdatedAt>?</wcf:UpdatedAt>\r
+         </tem:especialidad>\r
+      </tem:CrearEspecialidad>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/CrearEspecialidad"/></con:call></con:operation><con:operation id="d012fb27-53ba-4e02-94db-1d65f0de1076" isOneWay="false" action="http://tempuri.org/IAdminService/CrearMedico" name="CrearMedico" bindingOperationName="CrearMedico" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="d057a76e-88ef-4af6-b73b-f257fe9c530b" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:CrearMedico>\r
+         <!--Optional:-->\r
+         <tem:medico>\r
+            <!--Optional:-->\r
+            <wcf:Activo>?</wcf:Activo>\r
+            <!--Optional:-->\r
+            <wcf:Apellido>?</wcf:Apellido>\r
+            <!--Optional:-->\r
+            <wcf:Cedula>?</wcf:Cedula>\r
+            <!--Optional:-->\r
+            <wcf:CentroMedicoNombre>?</wcf:CentroMedicoNombre>\r
+            <!--Optional:-->\r
+            <wcf:Correo>?</wcf:Correo>\r
+            <!--Optional:-->\r
+            <wcf:CreatedAt>?</wcf:CreatedAt>\r
+            <!--Optional:-->\r
+            <wcf:EspecialidadNombre>?</wcf:EspecialidadNombre>\r
+            <!--Optional:-->\r
+            <wcf:Id>?</wcf:Id>\r
+            <!--Optional:-->\r
+            <wcf:IdCentroMedico>?</wcf:IdCentroMedico>\r
+            <!--Optional:-->\r
+            <wcf:IdEspecialidad>?</wcf:IdEspecialidad>\r
+            <!--Optional:-->\r
+            <wcf:Nombre>?</wcf:Nombre>\r
+            <!--Optional:-->\r
+            <wcf:Rol>?</wcf:Rol>\r
+            <!--Optional:-->\r
+            <wcf:Telefono>?</wcf:Telefono>\r
+            <!--Optional:-->\r
+            <wcf:UpdatedAt>?</wcf:UpdatedAt>\r
+         </tem:medico>\r
+      </tem:CrearMedico>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/CrearMedico"/></con:call></con:operation><con:operation id="fd6af9e5-528e-4b43-9d20-38cd9bc731b5" isOneWay="false" action="http://tempuri.org/IAdminService/EliminarCentroMedico" name="EliminarCentroMedico" bindingOperationName="EliminarCentroMedico" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="0113ed72-c16b-45a6-9643-b17e2c58136e" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:EliminarCentroMedico>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:EliminarCentroMedico>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/EliminarCentroMedico"/></con:call></con:operation><con:operation id="c720ffdd-c73d-437b-8813-87a3899bbfea" isOneWay="false" action="http://tempuri.org/IAdminService/EliminarCiudad" name="EliminarCiudad" bindingOperationName="EliminarCiudad" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="a44e4270-9a96-4b2e-9a7b-f258f30aac94" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:EliminarCiudad>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:EliminarCiudad>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/EliminarCiudad"/></con:call></con:operation><con:operation id="40eaf173-d38b-46cb-a317-725ad7ebb8a7" isOneWay="false" action="http://tempuri.org/IAdminService/EliminarEmpleado" name="EliminarEmpleado" bindingOperationName="EliminarEmpleado" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="4742aa9f-153d-4442-a945-01f78bec902b" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:EliminarEmpleado>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:EliminarEmpleado>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/EliminarEmpleado"/></con:call></con:operation><con:operation id="870e1025-fd34-4427-9345-8967b093a3d4" isOneWay="false" action="http://tempuri.org/IAdminService/EliminarEspecialidad" name="EliminarEspecialidad" bindingOperationName="EliminarEspecialidad" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="a630ee4f-4aa8-42d8-8a0c-a97a61872808" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:EliminarEspecialidad>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:EliminarEspecialidad>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/EliminarEspecialidad"/></con:call></con:operation><con:operation id="348baf6a-ae00-4401-b6aa-bce02b998d22" isOneWay="false" action="http://tempuri.org/IAdminService/EliminarMedico" name="EliminarMedico" bindingOperationName="EliminarMedico" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="6f670ab3-ccc8-432a-9c5a-478edbf4e8df" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:EliminarMedico>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:EliminarMedico>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/EliminarMedico"/></con:call></con:operation><con:operation id="d2eff795-74d4-497a-971a-a0634200fce7" isOneWay="false" action="http://tempuri.org/IAdminService/ObtenerCentroMedicoPorId" name="ObtenerCentroMedicoPorId" bindingOperationName="ObtenerCentroMedicoPorId" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="b823e48d-a475-43ac-8525-a3f4c27852d6" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerCentroMedicoPorId>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:ObtenerCentroMedicoPorId>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/ObtenerCentroMedicoPorId"/></con:call></con:operation><con:operation id="22c1ccdf-39fd-437f-886f-57e0245b82e0" isOneWay="false" action="http://tempuri.org/IAdminService/ObtenerCentrosMedicos" name="ObtenerCentrosMedicos" bindingOperationName="ObtenerCentrosMedicos" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="0b73fa6b-740c-47d5-8230-969b52749c42" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerCentrosMedicos/>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/ObtenerCentrosMedicos"/></con:call></con:operation><con:operation id="65d7bd8d-d238-40a5-9ec6-6d4b7de973f7" isOneWay="false" action="http://tempuri.org/IAdminService/ObtenerCiudades" name="ObtenerCiudades" bindingOperationName="ObtenerCiudades" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="13501871-ac84-4468-88a0-fdfd6da1d4c1" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerCiudades/>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/ObtenerCiudades"/></con:call></con:operation><con:operation id="fccf4307-de56-480f-a54f-007c51a2c3d8" isOneWay="false" action="http://tempuri.org/IAdminService/ObtenerCiudadPorId" name="ObtenerCiudadPorId" bindingOperationName="ObtenerCiudadPorId" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="ba3da9a8-e294-4546-90a0-9422493b1d6b" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerCiudadPorId>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:ObtenerCiudadPorId>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/ObtenerCiudadPorId"/></con:call></con:operation><con:operation id="52723a3e-89fa-4c1c-bcc6-a469721489d0" isOneWay="false" action="http://tempuri.org/IAdminService/ObtenerEmpleadoPorId" name="ObtenerEmpleadoPorId" bindingOperationName="ObtenerEmpleadoPorId" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="06cf1249-3c8a-4f96-b0cd-0eff787db76e" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerEmpleadoPorId>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:ObtenerEmpleadoPorId>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/ObtenerEmpleadoPorId"/></con:call></con:operation><con:operation id="e1850a8c-5d99-4708-8b78-374e46e60278" isOneWay="false" action="http://tempuri.org/IAdminService/ObtenerEmpleados" name="ObtenerEmpleados" bindingOperationName="ObtenerEmpleados" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="b6ad5144-de0a-4a8b-baf1-cc87b9f13631" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerEmpleados/>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/ObtenerEmpleados"/></con:call></con:operation><con:operation id="693c2ecb-fc6b-461b-bd49-e355c4763d06" isOneWay="false" action="http://tempuri.org/IAdminService/ObtenerEspecialidades" name="ObtenerEspecialidades" bindingOperationName="ObtenerEspecialidades" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="ead6bec4-11fb-4fe5-905f-a4d7e7bac3eb" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerEspecialidades/>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/ObtenerEspecialidades"/></con:call></con:operation><con:operation id="0c5e1864-e9d6-4225-9d24-c150053ac4f5" isOneWay="false" action="http://tempuri.org/IAdminService/ObtenerEspecialidadPorId" name="ObtenerEspecialidadPorId" bindingOperationName="ObtenerEspecialidadPorId" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="4b8672cc-ecfe-46e4-aa3e-8d35e32e688c" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerEspecialidadPorId>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:ObtenerEspecialidadPorId>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/ObtenerEspecialidadPorId"/></con:call></con:operation><con:operation id="f4e8c36a-2288-47bd-9cc0-2efbe37b265b" isOneWay="false" action="http://tempuri.org/IAdminService/ObtenerMedicoPorId" name="ObtenerMedicoPorId" bindingOperationName="ObtenerMedicoPorId" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="32183f1e-8194-448f-b0b3-02441872a614" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerMedicoPorId>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:ObtenerMedicoPorId>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/ObtenerMedicoPorId"/></con:call></con:operation><con:operation id="29fc3c1c-c2d9-4ab9-9353-84d31dbe8a24" isOneWay="false" action="http://tempuri.org/IAdminService/ObtenerMedicos" name="ObtenerMedicos" bindingOperationName="ObtenerMedicos" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="3c69ba63-b679-4863-821d-b2a06c730a92" name="Request 1" useWsAddressing="true"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerMedicos/>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IAdminService/ObtenerMedicos"/></con:call></con:operation></con:interface><con:testSuite id="e84667d9-4cf4-4468-978c-9f11635f3ff7" name="WSHttpBinding_IAdminService TestSuite"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="f8685dad-79c9-41eb-bef5-18aa0ef73be4" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="WSHttpBinding_IAdminService TestSuite" searchProperties="true"><con:settings/><con:testStep type="request" id="0605b220-b7ec-41cf-a0b9-05971cf189bb" name="ActualizarCentroMedico"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>ActualizarCentroMedico</con:operation><con:request name="ActualizarCentroMedico" id="0a93b747-d92f-4b94-b7e2-461844b270ee"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ActualizarCentroMedico>\r
+         <!--Optional:-->\r
+         <tem:centroMedico>\r
+            <!--Optional:-->\r
+            <wcf:CiudadId>?</wcf:CiudadId>\r
+            <!--Optional:-->\r
+            <wcf:CiudadNombre>?</wcf:CiudadNombre>\r
+            <!--Optional:-->\r
+            <wcf:CreatedAt>?</wcf:CreatedAt>\r
+            <!--Optional:-->\r
+            <wcf:Direccion>?</wcf:Direccion>\r
+            <!--Optional:-->\r
+            <wcf:Email>?</wcf:Email>\r
+            <!--Optional:-->\r
+            <wcf:Id>?</wcf:Id>\r
+            <!--Optional:-->\r
+            <wcf:Nombre>?</wcf:Nombre>\r
+            <!--Optional:-->\r
+            <wcf:Telefono>?</wcf:Telefono>\r
+            <!--Optional:-->\r
+            <wcf:UpdatedAt>?</wcf:UpdatedAt>\r
+         </tem:centroMedico>\r
+      </tem:ActualizarCentroMedico>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/ActualizarCentroMedico"/></con:request></con:config></con:testStep><con:testStep type="request" id="0e159a02-89fa-4a7a-b0e3-729280ff90e1" name="ActualizarCiudad"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>ActualizarCiudad</con:operation><con:request name="ActualizarCiudad" id="2ad56201-1fe9-4161-a1e4-eff0df938d34"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ActualizarCiudad>\r
+         <!--Optional:-->\r
+         <tem:ciudad>\r
+            <!--Optional:-->\r
+            <wcf:CreatedAt>?</wcf:CreatedAt>\r
+            <!--Optional:-->\r
+            <wcf:Id>?</wcf:Id>\r
+            <!--Optional:-->\r
+            <wcf:Nombre>?</wcf:Nombre>\r
+            <!--Optional:-->\r
+            <wcf:UpdatedAt>?</wcf:UpdatedAt>\r
+         </tem:ciudad>\r
+      </tem:ActualizarCiudad>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/ActualizarCiudad"/></con:request></con:config></con:testStep><con:testStep type="request" id="98843686-5994-49b2-bb93-3a1b3e931aad" name="ActualizarEmpleado"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>ActualizarEmpleado</con:operation><con:request name="ActualizarEmpleado" id="ab7be8fe-8015-48a1-b802-447a5ee9813c"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ActualizarEmpleado>\r
+         <!--Optional:-->\r
+         <tem:empleado>\r
+            <!--Optional:-->\r
+            <wcf:Activo>?</wcf:Activo>\r
+            <!--Optional:-->\r
+            <wcf:Apellido>?</wcf:Apellido>\r
+            <!--Optional:-->\r
+            <wcf:Cargo>?</wcf:Cargo>\r
+            <!--Optional:-->\r
+            <wcf:Cedula>?</wcf:Cedula>\r
+            <!--Optional:-->\r
+            <wcf:CentroMedicoNombre>?</wcf:CentroMedicoNombre>\r
+            <!--Optional:-->\r
+            <wcf:Correo>?</wcf:Correo>\r
+            <!--Optional:-->\r
+            <wcf:CreatedAt>?</wcf:CreatedAt>\r
+            <!--Optional:-->\r
+            <wcf:Id>?</wcf:Id>\r
+            <!--Optional:-->\r
+            <wcf:IdCentroMedico>?</wcf:IdCentroMedico>\r
+            <!--Optional:-->\r
+            <wcf:Nombre>?</wcf:Nombre>\r
+            <!--Optional:-->\r
+            <wcf:Rol>?</wcf:Rol>\r
+            <!--Optional:-->\r
+            <wcf:Telefono>?</wcf:Telefono>\r
+            <!--Optional:-->\r
+            <wcf:UpdatedAt>?</wcf:UpdatedAt>\r
+         </tem:empleado>\r
+      </tem:ActualizarEmpleado>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/ActualizarEmpleado"/></con:request></con:config></con:testStep><con:testStep type="request" id="981d52d6-62c0-4044-bfe5-3f844ba634f4" name="ActualizarEspecialidad"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>ActualizarEspecialidad</con:operation><con:request name="ActualizarEspecialidad" id="289a5c96-3b27-4f6c-bbaf-236b8829d267"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ActualizarEspecialidad>\r
+         <!--Optional:-->\r
+         <tem:especialidad>\r
+            <!--Optional:-->\r
+            <wcf:CreatedAt>?</wcf:CreatedAt>\r
+            <!--Optional:-->\r
+            <wcf:Descripcion>?</wcf:Descripcion>\r
+            <!--Optional:-->\r
+            <wcf:Id>?</wcf:Id>\r
+            <!--Optional:-->\r
+            <wcf:Nombre>?</wcf:Nombre>\r
+            <!--Optional:-->\r
+            <wcf:UpdatedAt>?</wcf:UpdatedAt>\r
+         </tem:especialidad>\r
+      </tem:ActualizarEspecialidad>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/ActualizarEspecialidad"/></con:request></con:config></con:testStep><con:testStep type="request" id="6e658be7-847c-4e49-a0be-605f1471f701" name="ActualizarMedico"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>ActualizarMedico</con:operation><con:request name="ActualizarMedico" id="acf9e7a9-df1a-4fa7-8f35-b113bad2c76b"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ActualizarMedico>\r
+         <!--Optional:-->\r
+         <tem:medico>\r
+            <!--Optional:-->\r
+            <wcf:Activo>?</wcf:Activo>\r
+            <!--Optional:-->\r
+            <wcf:Apellido>?</wcf:Apellido>\r
+            <!--Optional:-->\r
+            <wcf:Cedula>?</wcf:Cedula>\r
+            <!--Optional:-->\r
+            <wcf:CentroMedicoNombre>?</wcf:CentroMedicoNombre>\r
+            <!--Optional:-->\r
+            <wcf:Correo>?</wcf:Correo>\r
+            <!--Optional:-->\r
+            <wcf:CreatedAt>?</wcf:CreatedAt>\r
+            <!--Optional:-->\r
+            <wcf:EspecialidadNombre>?</wcf:EspecialidadNombre>\r
+            <!--Optional:-->\r
+            <wcf:Id>?</wcf:Id>\r
+            <!--Optional:-->\r
+            <wcf:IdCentroMedico>?</wcf:IdCentroMedico>\r
+            <!--Optional:-->\r
+            <wcf:IdEspecialidad>?</wcf:IdEspecialidad>\r
+            <!--Optional:-->\r
+            <wcf:Nombre>?</wcf:Nombre>\r
+            <!--Optional:-->\r
+            <wcf:Rol>?</wcf:Rol>\r
+            <!--Optional:-->\r
+            <wcf:Telefono>?</wcf:Telefono>\r
+            <!--Optional:-->\r
+            <wcf:UpdatedAt>?</wcf:UpdatedAt>\r
+         </tem:medico>\r
+      </tem:ActualizarMedico>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/ActualizarMedico"/></con:request></con:config></con:testStep><con:testStep type="request" id="791863f2-4c3b-4aa1-944e-427efebc0980" name="CrearCentroMedico"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>CrearCentroMedico</con:operation><con:request name="CrearCentroMedico" id="0f329b70-81f6-41ae-b0f3-d114e1c0287d"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:CrearCentroMedico>\r
+         <!--Optional:-->\r
+         <tem:centroMedico>\r
+            <!--Optional:-->\r
+            <wcf:CiudadId>?</wcf:CiudadId>\r
+            <!--Optional:-->\r
+            <wcf:CiudadNombre>?</wcf:CiudadNombre>\r
+            <!--Optional:-->\r
+            <wcf:CreatedAt>?</wcf:CreatedAt>\r
+            <!--Optional:-->\r
+            <wcf:Direccion>?</wcf:Direccion>\r
+            <!--Optional:-->\r
+            <wcf:Email>?</wcf:Email>\r
+            <!--Optional:-->\r
+            <wcf:Id>?</wcf:Id>\r
+            <!--Optional:-->\r
+            <wcf:Nombre>?</wcf:Nombre>\r
+            <!--Optional:-->\r
+            <wcf:Telefono>?</wcf:Telefono>\r
+            <!--Optional:-->\r
+            <wcf:UpdatedAt>?</wcf:UpdatedAt>\r
+         </tem:centroMedico>\r
+      </tem:CrearCentroMedico>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/CrearCentroMedico"/></con:request></con:config></con:testStep><con:testStep type="request" id="3432d728-f469-4daa-9e96-3fd516df43fe" name="CrearCiudad"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>CrearCiudad</con:operation><con:request name="CrearCiudad" id="e04332fd-622d-45de-9017-72eb7e57bf65"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:CrearCiudad>\r
+         <!--Optional:-->\r
+         <tem:ciudad>\r
+            <!--Optional:-->\r
+            <wcf:CreatedAt>?</wcf:CreatedAt>\r
+            <!--Optional:-->\r
+            <wcf:Id>?</wcf:Id>\r
+            <!--Optional:-->\r
+            <wcf:Nombre>?</wcf:Nombre>\r
+            <!--Optional:-->\r
+            <wcf:UpdatedAt>?</wcf:UpdatedAt>\r
+         </tem:ciudad>\r
+      </tem:CrearCiudad>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/CrearCiudad"/></con:request></con:config></con:testStep><con:testStep type="request" id="2a61bd6d-f4de-41ac-9a61-d5ad398cbe8b" name="CrearEmpleado"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>CrearEmpleado</con:operation><con:request name="CrearEmpleado" id="687b65af-8d5d-4ee1-a23d-b5089c11a541"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:CrearEmpleado>\r
+         <!--Optional:-->\r
+         <tem:empleado>\r
+            <!--Optional:-->\r
+            <wcf:Activo>?</wcf:Activo>\r
+            <!--Optional:-->\r
+            <wcf:Apellido>?</wcf:Apellido>\r
+            <!--Optional:-->\r
+            <wcf:Cargo>?</wcf:Cargo>\r
+            <!--Optional:-->\r
+            <wcf:Cedula>?</wcf:Cedula>\r
+            <!--Optional:-->\r
+            <wcf:CentroMedicoNombre>?</wcf:CentroMedicoNombre>\r
+            <!--Optional:-->\r
+            <wcf:Correo>?</wcf:Correo>\r
+            <!--Optional:-->\r
+            <wcf:CreatedAt>?</wcf:CreatedAt>\r
+            <!--Optional:-->\r
+            <wcf:Id>?</wcf:Id>\r
+            <!--Optional:-->\r
+            <wcf:IdCentroMedico>?</wcf:IdCentroMedico>\r
+            <!--Optional:-->\r
+            <wcf:Nombre>?</wcf:Nombre>\r
+            <!--Optional:-->\r
+            <wcf:Rol>?</wcf:Rol>\r
+            <!--Optional:-->\r
+            <wcf:Telefono>?</wcf:Telefono>\r
+            <!--Optional:-->\r
+            <wcf:UpdatedAt>?</wcf:UpdatedAt>\r
+         </tem:empleado>\r
+      </tem:CrearEmpleado>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/CrearEmpleado"/></con:request></con:config></con:testStep><con:testStep type="request" id="d335bc11-838f-4652-8484-b0f5e221e324" name="CrearEspecialidad"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>CrearEspecialidad</con:operation><con:request name="CrearEspecialidad" id="7714f05d-ed6b-4fe0-beea-aa44a0a74e7c"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:CrearEspecialidad>\r
+         <!--Optional:-->\r
+         <tem:especialidad>\r
+            <!--Optional:-->\r
+            <wcf:CreatedAt>?</wcf:CreatedAt>\r
+            <!--Optional:-->\r
+            <wcf:Descripcion>?</wcf:Descripcion>\r
+            <!--Optional:-->\r
+            <wcf:Id>?</wcf:Id>\r
+            <!--Optional:-->\r
+            <wcf:Nombre>?</wcf:Nombre>\r
+            <!--Optional:-->\r
+            <wcf:UpdatedAt>?</wcf:UpdatedAt>\r
+         </tem:especialidad>\r
+      </tem:CrearEspecialidad>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/CrearEspecialidad"/></con:request></con:config></con:testStep><con:testStep type="request" id="1da3e6ba-2512-4531-a75c-10ef58da050e" name="CrearMedico"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>CrearMedico</con:operation><con:request name="CrearMedico" id="350c1f77-afe8-4eb6-bab2-f2f9682c0703"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/" xmlns:wcf="http://schemas.datacontract.org/2004/07/WcfService1">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:CrearMedico>\r
+         <!--Optional:-->\r
+         <tem:medico>\r
+            <!--Optional:-->\r
+            <wcf:Activo>?</wcf:Activo>\r
+            <!--Optional:-->\r
+            <wcf:Apellido>?</wcf:Apellido>\r
+            <!--Optional:-->\r
+            <wcf:Cedula>?</wcf:Cedula>\r
+            <!--Optional:-->\r
+            <wcf:CentroMedicoNombre>?</wcf:CentroMedicoNombre>\r
+            <!--Optional:-->\r
+            <wcf:Correo>?</wcf:Correo>\r
+            <!--Optional:-->\r
+            <wcf:CreatedAt>?</wcf:CreatedAt>\r
+            <!--Optional:-->\r
+            <wcf:EspecialidadNombre>?</wcf:EspecialidadNombre>\r
+            <!--Optional:-->\r
+            <wcf:Id>?</wcf:Id>\r
+            <!--Optional:-->\r
+            <wcf:IdCentroMedico>?</wcf:IdCentroMedico>\r
+            <!--Optional:-->\r
+            <wcf:IdEspecialidad>?</wcf:IdEspecialidad>\r
+            <!--Optional:-->\r
+            <wcf:Nombre>?</wcf:Nombre>\r
+            <!--Optional:-->\r
+            <wcf:Rol>?</wcf:Rol>\r
+            <!--Optional:-->\r
+            <wcf:Telefono>?</wcf:Telefono>\r
+            <!--Optional:-->\r
+            <wcf:UpdatedAt>?</wcf:UpdatedAt>\r
+         </tem:medico>\r
+      </tem:CrearMedico>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/CrearMedico"/></con:request></con:config></con:testStep><con:testStep type="request" id="05109938-a0a5-43f4-9b58-1cb8271d48e4" name="EliminarCentroMedico"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>EliminarCentroMedico</con:operation><con:request name="EliminarCentroMedico" id="7fbd456a-c232-4231-b08c-6ccb48e6b184"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:EliminarCentroMedico>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:EliminarCentroMedico>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/EliminarCentroMedico"/></con:request></con:config></con:testStep><con:testStep type="request" id="aa360488-1750-411e-924f-f08f2d4600c6" name="EliminarCiudad"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>EliminarCiudad</con:operation><con:request name="EliminarCiudad" id="8bf8b11b-aaff-4363-accf-a6d99d30ebf7"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:EliminarCiudad>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:EliminarCiudad>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/EliminarCiudad"/></con:request></con:config></con:testStep><con:testStep type="request" id="7ee7044b-20ea-40b3-b66e-7f9012204ecc" name="EliminarEmpleado"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>EliminarEmpleado</con:operation><con:request name="EliminarEmpleado" id="343428e4-da12-4167-91a4-681de4c1f79b"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:EliminarEmpleado>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:EliminarEmpleado>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/EliminarEmpleado"/></con:request></con:config></con:testStep><con:testStep type="request" id="6ee99927-eec7-492d-88b9-b845af817219" name="EliminarEspecialidad"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>EliminarEspecialidad</con:operation><con:request name="EliminarEspecialidad" id="d0905b85-97fd-435e-a444-8816870ada38"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:EliminarEspecialidad>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:EliminarEspecialidad>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/EliminarEspecialidad"/></con:request></con:config></con:testStep><con:testStep type="request" id="552df760-6913-4711-a4d1-04443bc5794f" name="EliminarMedico"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>EliminarMedico</con:operation><con:request name="EliminarMedico" id="dbad4be3-7193-4d53-9977-eec7761b8e66"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:EliminarMedico>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:EliminarMedico>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/EliminarMedico"/></con:request></con:config></con:testStep><con:testStep type="request" id="3565d1c2-5e8d-4050-ba1a-56da961fbfbc" name="ObtenerCentroMedicoPorId"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>ObtenerCentroMedicoPorId</con:operation><con:request name="ObtenerCentroMedicoPorId" id="07c41fad-57f2-4035-af01-00dfe566d70c"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerCentroMedicoPorId>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:ObtenerCentroMedicoPorId>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/ObtenerCentroMedicoPorId"/></con:request></con:config></con:testStep><con:testStep type="request" id="b9d7d0ed-ec7e-4def-b35a-698fc0090c1b" name="ObtenerCentrosMedicos"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>ObtenerCentrosMedicos</con:operation><con:request name="ObtenerCentrosMedicos" id="7ad8b2b3-bb06-4d77-8e6b-2e527153ad9f"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerCentrosMedicos/>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/ObtenerCentrosMedicos"/></con:request></con:config></con:testStep><con:testStep type="request" id="8b927130-b794-4683-8fc4-2add1c0df91f" name="ObtenerCiudades"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>ObtenerCiudades</con:operation><con:request name="ObtenerCiudades" id="0b70de10-dec8-4d4f-81fa-1ef9ececf105"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerCiudades/>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/ObtenerCiudades"/></con:request></con:config></con:testStep><con:testStep type="request" id="9d582632-47bc-49c2-81ef-fd9c84c15ea2" name="ObtenerCiudadPorId"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>ObtenerCiudadPorId</con:operation><con:request name="ObtenerCiudadPorId" id="f85c1fd3-70d7-4e89-a140-c4a7c3e53035"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerCiudadPorId>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:ObtenerCiudadPorId>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/ObtenerCiudadPorId"/></con:request></con:config></con:testStep><con:testStep type="request" id="b20bdf33-0cfe-4de7-913e-228af58de3a8" name="ObtenerEmpleadoPorId"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>ObtenerEmpleadoPorId</con:operation><con:request name="ObtenerEmpleadoPorId" id="0c986834-260d-4f74-9c0a-98a159ddac92"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerEmpleadoPorId>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:ObtenerEmpleadoPorId>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/ObtenerEmpleadoPorId"/></con:request></con:config></con:testStep><con:testStep type="request" id="b84ff159-216b-4056-8712-f7c7bee9c0c2" name="ObtenerEmpleados"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>ObtenerEmpleados</con:operation><con:request name="ObtenerEmpleados" id="63a65e9d-b28b-488d-9bfd-e6f5b96b8d67"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerEmpleados/>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/ObtenerEmpleados"/></con:request></con:config></con:testStep><con:testStep type="request" id="9e0cb234-e4f1-4205-ae05-c613350b04c6" name="ObtenerEspecialidades"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>ObtenerEspecialidades</con:operation><con:request name="ObtenerEspecialidades" id="0dc7cd9e-18d4-4ea8-b2f2-07f58b758756"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerEspecialidades/>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/ObtenerEspecialidades"/></con:request></con:config></con:testStep><con:testStep type="request" id="dca281ef-eb7c-45ac-a9fc-ae5d9aed6700" name="ObtenerEspecialidadPorId"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>ObtenerEspecialidadPorId</con:operation><con:request name="ObtenerEspecialidadPorId" id="dd15b5a3-43dd-44f2-91c2-249dcf32433a"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerEspecialidadPorId>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:ObtenerEspecialidadPorId>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/ObtenerEspecialidadPorId"/></con:request></con:config></con:testStep><con:testStep type="request" id="3530d676-b197-42dc-8fde-9f9947532f34" name="ObtenerMedicoPorId"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>ObtenerMedicoPorId</con:operation><con:request name="ObtenerMedicoPorId" id="523affc0-5d1a-41cf-8559-9131bd0c8f47"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerMedicoPorId>\r
+         <!--Optional:-->\r
+         <tem:id>?</tem:id>\r
+      </tem:ObtenerMedicoPorId>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/ObtenerMedicoPorId"/></con:request></con:config></con:testStep><con:testStep type="request" id="92b721b4-5748-4324-afd4-352c5405c304" name="ObtenerMedicos"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>WSHttpBinding_IAdminService</con:interface><con:operation>ObtenerMedicos</con:operation><con:request name="ObtenerMedicos" id="6cdf1586-aa72-446e-8b1d-b3736acdba4b"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:58508/AdminService.svc</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:tem="http://tempuri.org/">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <tem:ObtenerMedicos/>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="http://tempuri.org/IAdminService/ObtenerMedicos"/></con:request></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:properties/><con:wssContainer/><con:oAuth2ProfileContainer/><con:oAuth1ProfileContainer/></con:soapui-project>
